@@ -1,10 +1,10 @@
 {
   "meta": {
-    "updatedAt": "2026-11-23",
+    "updatedAt": "2026-11-30",
     "status": "checked",
     "reviewPolicy": "Candidates are discovered automatically from Brave Search and official-looking sources. Review each candidate before approving it into activities.json.",
     "lastMessage": "1 new candidate(s) discovered.",
-    "updatedAtTime": "17:16",
+    "updatedAtTime": "18:01",
     "timeZone": "Asia/Taipei",
     "timeZoneLabel": "台灣時間"
   },
@@ -1786,6 +1786,28 @@
         "status": 200,
         "dateSnippets": [],
         "contentHash": "5c362c0091f9e895"
+      }
+    },
+    {
+      "id": "candidate-new-taipei-7d49262b4d",
+      "city": "新北",
+      "status": "candidate",
+      "title": "廣告輪播替代方案 | 新北市文化局",
+      "url": "https://www.culture.ntpc.gov.tw/fixedbanner",
+      "sourceTitle": "Ntpc",
+      "description": "獅王文化節臉書 · 115年「新北市巷弄藝起來」巡演活動6月至9月登場！ · FUN藝夏 戶外劇場 · 2026新北街頭學校：創作接力中 · 2026福爾摩沙北海岸藝術季 · 435藝術聚落年度聯展「在這裡，我們ING」 · 文資好時光-新北傳統工藝暨城市記憶特展 · 《第四屆暑期兒童藝文戲劇演出》2026 童戲一夏FUN假囉！ ·",
+      "dateSnippets": [
+        "2026-11-30"
+      ],
+      "reason": "Brave Search result matched official domain and summer/kids activity keywords.",
+      "discoveredAt": "2026-11-30",
+      "pageCheck": {
+        "ok": true,
+        "status": 200,
+        "dateSnippets": [
+          "2026-11-30"
+        ],
+        "contentHash": "1a153ac95d96b22b"
       }
     }
   ]
