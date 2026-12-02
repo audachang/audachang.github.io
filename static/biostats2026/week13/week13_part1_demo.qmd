@@ -12,6 +12,8 @@ execute:
   echo: true
 ---
 
+[← 回到第十三週目錄](https://audachang.github.io/biostats2026/week13/)
+
 ## 先選檢定，再寫程式
 
 到這週為止，我們學過的檢定已經有九種。拿到一份資料，先不要急著打 `t.test()`。先問三個問題：
