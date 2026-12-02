@@ -2,7 +2,7 @@
 title: "換一群人：NHANES 2011–12 血壓練習"
 subtitle: "生物統計與 R · Week 13 後半｜課堂練習作業"
 author: "姓名：＿＿＿＿　學號：＿＿＿＿"
-lang: zh-Hant
+lang: zh-TW
 format:
   html:
     toc: true
