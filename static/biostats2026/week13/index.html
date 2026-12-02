@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Week 13：R 實習。用分類樹回顧已教過的檢定，前半看 NHANES 2009–10 年血壓示範，後半用 2011–12 年資料自己練習。">
+  <title>第十三週｜生物統計學與 R</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="icon" href="../assets/favicon.svg">
+</head>
+<body><main>
+  <p class="crumb"><a href="../">課程目錄</a>／第十三週</p>
+  <header>
+    <p class="eyebrow">HT3001B · FALL 2026</p>
+    <h1>第十三週｜2026 年 12 月 3 日</h1>
+    <p class="intro">拿到一份資料，先問三件事：要回答什麼、比的是不同的人還是同一批人、要比幾組或量幾次。前半用這棵分類樹把已教過的九種檢定走一遍，後半換一群人，由你自己選方法、畫圖、檢定。</p>
+  </header>
+  <section aria-labelledby="files">
+    <h2 id="files">本週檔案</h2>
+    <div class="decks">
+      <article>
+        <h3>前半｜分類樹回顧與示範</h3>
+        <p>NHANES 2009–10 年 217 位成人的三次血壓讀值：配對 t、重複量測 ANOVA、Welch t、單因子與雙因子 ANOVA、相關與迴歸、檢定力，每一題都先畫圖再檢定。</p>
+        <p class="meta">Quarto 原始檔（.qmd）</p>
+        <a class="open" href="week13_part1_demo.qmd" download>下載前半示範講義 →</a>
+      </article>
+      <article>
+        <h3>後半｜課堂練習作業</h3>
+        <p>同一調查 2011–12 年的另一群成人，八個任務各做選方法、畫圖、檢定、結論四步。完成後上傳 ee-class「Week 13 課堂練習」，截止 12 月 3 日 23:59，算一次作業。</p>
+        <p class="meta">Quarto 原始檔（.qmd）</p>
+        <a class="open" href="week13_part2_practice_starter.qmd" download>下載課堂練習起始檔 →</a>
+      </article>
+    </div>
+    <p>兩份檔案都已內嵌資料，在 RStudio 開啟後從上到下執行即可，不需要另外下載資料或安裝套件。前半結束有 Slido 三題，作答時依課堂開放的活動加入。</p>
+  </section>
+  <section aria-labelledby="source">
+    <h2 id="source">資料來源</h2>
+    <p>openintro 套件（2.5.1 版）的 nhanes.samp.adult.500，原始調查為美國 CDC 國家衛生統計中心的 NHANES。年齡層與 BMI 分層是本課程自訂的切點。</p>
+  </section>
+  <footer>
+    <p>教材整理：張智宏（Erik Chang） · <a href="../">課程目錄</a></p>
+    <p>主要教材：IMS 2e 與 Rosner 8e。各頁列出來源，教學調整資料與自製延伸圖另行標示。</p>
+  </footer>
+</main></body>
+</html>
