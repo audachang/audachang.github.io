@@ -616,6 +616,13 @@ abline(v = ceiling(power.t.test(delta = 2, sd = sd_d, power = 0.80, type = "pair
 
 30 人時檢定力只有約 0.43，60 人約 0.73，到 71 人才達到 0.8。這裡的 SD 是用同一份資料估的；下一批人的差值如果更分散，需要的人數還會更多。
 
+## Slido｜讀程式選擇題三題
+
+前半走完了，用三題讀程式的選擇題確認一下：每題給一小段今天跑過的程式，問輸出、參數的作用，或錯在哪裡。每題 45 秒。
+
+- 到 [slido.com](https://www.slido.com) 輸入活動代碼 **2338419**
+- 或直接開啟 [Slido 作答頁](https://app.sli.do/event/oWCt9ugkhh2qGa5kaH9ev3)
+
 ## 前半整理
 
 | 分類樹上的葉子 | 2009–10 年的結果 |
