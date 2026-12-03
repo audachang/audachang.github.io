@@ -1,0 +1,494 @@
+---
+title: "檢定公式頁：分類樹上的九種方法"
+subtitle: "生物統計與 R · Week 13｜配合課堂檢定練習"
+lang: zh-TW
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+    html-math-method: mathml
+    include-in-header:
+      text: |
+        <style>
+        main p:has(> math[display="block"]) { max-width: 100%; overflow-x: auto; padding-block: .35rem; }
+        main table { font-size: .95em; }
+        .table-scroll { max-width: 100%; overflow-x: auto; }
+        </style>
+---
+
+[← 回到第十三週目錄](https://audachang.github.io/biostats2026/week13/)
+
+## 先用分類樹找到葉子
+
+做課堂練習時，每一題都先回答分類樹的三個問題：要回答什麼、比的是不同的人還是同一批人、要比幾組或量幾次。走到哪一片葉子，就到這一頁找那片葉子的公式。
+
+![選檢定的分類樹。從左往右依序回答：要回答什麼、比的是誰、幾組量幾次；橘字是最後選到的方法，灰字是情境與當初教的週次。](https://audachang.github.io/biostats2026/week13/week13_test_selection_tree.png){fig-alt="選檢定的分類樹。起點是研究問題與資料結構，第一層分成連續結果比較平均、兩個數值變項估關聯、規劃下一次研究。連續結果再分成與固定基準比、不同的人、同一批人。與固定基準比用單一樣本 t（W9–10）；不同的人兩組用 Welch t（W9）、三組以上用單因子 ANOVA 加多重比較（W10–11）、兩個交叉因子用雙因子 ANOVA（W11）；同一批人量兩次用配對 t（W9）、量三次以上用重複量測 ANOVA（W12）。兩個數值變項看關聯強度用 Pearson 或 Spearman、看每多一單位差多少用簡單線性迴歸（W6–7）。規劃下一次研究用檢定力與樣本數（W10、W12）。"}
+
+下面這張表把九片葉子的檢定統計量和自由度放在一起。每一節再分開寫：什麼時候用、虛無假設、公式、R 的函數，最後用前半示範講義的資料（NHANES 2009–10 年 217 人）代一次數字，你可以拿來和 R 的輸出對照。
+
+::: {.table-scroll}
+
+| 分類樹上的葉子 | 檢定統計量 | 自由度 | 節 |
+| --- | --- | --- | --- |
+| 單一樣本 t | $t=\dfrac{\bar x-\mu_0}{s/\sqrt n}$ | $n-1$ | [1](#one-sample) |
+| Welch t | $t=\dfrac{\bar x_1-\bar x_2}{\sqrt{s_1^2/n_1+s_2^2/n_2}}$ | Welch–Satterthwaite 公式 | [2](#welch) |
+| 單因子 ANOVA＋多重比較 | $F=\dfrac{MS_B}{MS_W}$；Tukey 用 $q$ | $(k-1,\ N-k)$ | [3](#one-way) |
+| 雙因子 ANOVA | $F_{AB}=\dfrac{MS_{AB}}{MS_E}$ | $\bigl((a-1)(b-1),\ N-ab\bigr)$ | [4](#two-way) |
+| 配對 t | $t=\dfrac{\bar D}{s_D/\sqrt n}$ | $n-1$（$n$ 是配對數） | [5](#paired) |
+| 重複量測 ANOVA | $F=\dfrac{MS_{\text{時間}}}{MS_{\text{殘差}}}$ | $\bigl(k-1,\ (n-1)(k-1)\bigr)$，必要時乘 $\hat\epsilon$ | [6](#rm-anova) |
+| Pearson／Spearman | $t=\dfrac{r\sqrt{n-2}}{\sqrt{1-r^2}}$ | $n-2$ | [7](#correlation) |
+| 簡單線性迴歸 | $t=\dfrac{b_1}{\widehat{SE}(b_1)}$ | $n-2$ | [8](#regression) |
+| 檢定力與樣本數 | 非中心參數 $\lambda$ | 依設計而定 | [9](#power) |
+
+:::
+
+### 這一頁用的符號
+
+- $n$ 是人數；$k$ 是組數或量測次數；$N$ 是所有組加起來的總人數。
+- $\bar x$、$s$ 是樣本平均和樣本標準差；$\widehat{SE}$ 是用樣本估出來的標準誤。
+- $t_{df,\,p}$ 是自由度 $df$ 的 t 分布第 $p$ 分位數，例如 $t_{216,\,.975}=1.971$。$z_p$、$F_{p;\,df_1,\,df_2}$、$q_{p;\,k,\,\nu}$ 的意思相同。
+- t 檢定的雙尾 $p$ 值是 $2P(T_{df}\ge|t|)$；F 檢定只看右尾，$p=P(F_{df_1,\,df_2}\ge F)$。
+
+## 1．單一樣本 t：平均和固定基準比 {#one-sample}
+
+**什麼時候用**：一組數值，要問它的平均是不是等於一個事先定好的數 $\mu_0$。
+
+**虛無假設**：$H_0:\mu=\mu_0$
+
+$$
+\widehat{SE}(\bar X)=\frac{s}{\sqrt n},\qquad
+t=\frac{\bar x-\mu_0}{\widehat{SE}(\bar X)},\qquad
+df=n-1
+$$
+
+95% 信賴區間是 $\bar x\pm t_{n-1,\,.975}\,\widehat{SE}(\bar X)$。
+
+**R**：`t.test(x, mu = mu0)`
+
+::: {.callout-note appearance="simple"}
+## 代入前半示範
+
+每個人第 1 次減第 2 次收縮壓的差 `d12`，和 0 比。$n=217$，$\bar x=1.484$，$s=5.903$ mmHg。
+
+$$
+\widehat{SE}=\frac{5.903}{\sqrt{217}}=0.4007,\qquad
+t=\frac{1.484-0}{0.4007}=3.70,\qquad df=216
+$$
+
+信賴區間 $1.484\pm1.971\times0.4007$，也就是 0.69 到 2.27 mmHg；$p=.00027$。
+:::
+
+## 2．Welch t：兩群不同的人 {#welch}
+
+**什麼時候用**：兩組不同的人，比較兩組平均。不假設兩組的變異數相等，這是 R 的預設。
+
+**虛無假設**：$H_0:\mu_1=\mu_2$
+
+$$
+\widehat{SE}(\bar X_1-\bar X_2)=\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}},\qquad
+t=\frac{\bar x_1-\bar x_2}{\widehat{SE}(\bar X_1-\bar X_2)}
+$$
+
+自由度用 Welch–Satterthwaite 公式，通常不是整數：
+
+$$
+df=\frac{\left(\dfrac{s_1^2}{n_1}+\dfrac{s_2^2}{n_2}\right)^2}
+{\dfrac{(s_1^2/n_1)^2}{n_1-1}+\dfrac{(s_2^2/n_2)^2}{n_2-1}}
+$$
+
+這個 $df$ 會落在 $\min(n_1,n_2)-1$ 和 $n_1+n_2-2$ 之間。課本 IMS 手算時用較小的 $\min(n_1-1,\,n_2-1)$，比較保守；R 用上面的公式。
+
+如果假設兩組變異數相等（`var.equal = TRUE`），就回到 Week 9 的合併變異數：
+
+$$
+s_p^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2},\qquad
+t=\frac{\bar x_1-\bar x_2}{\sqrt{s_p^2\,(1/n_1+1/n_2)}},\qquad
+df=n_1+n_2-2
+$$
+
+**R**：`t.test(y ~ group, data = d)`
+
+::: {.callout-note appearance="simple"}
+## 代入前半示範
+
+女性 $n_1=117$、$\bar x_1=122.13$、$s_1=17.46$；男性 $n_2=100$、$\bar x_2=123.29$、$s_2=14.97$ mmHg。
+
+$$
+\frac{s_1^2}{n_1}=2.606,\quad \frac{s_2^2}{n_2}=2.240,\quad
+\widehat{SE}=\sqrt{2.606+2.240}=2.201,\quad
+t=\frac{122.13-123.29}{2.201}=-0.52
+$$
+
+$$
+df=\frac{(2.606+2.240)^2}{\dfrac{2.606^2}{116}+\dfrac{2.240^2}{99}}=\frac{23.48}{0.0585+0.0507}=215.0
+$$
+
+$p=.60$；女性減男性的 95% 信賴區間是 −5.5 到 3.2 mmHg。IMS 的保守自由度會是 $\min(116,99)=99$。
+:::
+
+## 3．單因子 ANOVA＋多重比較：三組以上不同的人 {#one-way}
+
+**什麼時候用**：三組以上不同的人，先問所有組的平均是不是都一樣，再問是哪幾組不同。
+
+**虛無假設**：$H_0:\mu_1=\mu_2=\cdots=\mu_k$
+
+第 $j$ 組有 $n_j$ 人、平均 $\bar y_j$；所有人的總平均是 $\bar y$。
+
+$$
+SS_B=\sum_{j=1}^{k} n_j(\bar y_j-\bar y)^2,\qquad
+SS_W=\sum_{j=1}^{k}\sum_{i=1}^{n_j}(y_{ij}-\bar y_j)^2
+$$
+
+$$
+MS_B=\frac{SS_B}{k-1},\qquad
+MS_W=\frac{SS_W}{N-k},\qquad
+F=\frac{MS_B}{MS_W},\qquad
+df=(k-1,\ N-k)
+$$
+
+$MS_W$ 就是 Week 11 講義裡的 MSE，它的自由度記作 $\nu=N-k$。
+
+**Tukey HSD**：每一對 $i$、$j$ 都用學生化全距分布，人數不相等時也適用（Tukey–Kramer）：
+
+$$
+s_{ij}=\sqrt{\frac{MS_W}{2}\left(\frac{1}{n_i}+\frac{1}{n_j}\right)},\qquad
+q_{ij}=\frac{|\bar y_i-\bar y_j|}{s_{ij}},\qquad
+(\bar y_i-\bar y_j)\pm q_{.95;\,k,\,\nu}\;s_{ij}
+$$
+
+**Bonferroni**：一共比 $m$ 對時，每一對的原始 $p$ 乘上 $m$（超過 1 就記為 1），或把每一對的臨界值換成 $t_{\nu,\,1-\alpha/(2m)}$。
+
+**R**：`aov(y ~ group, data = d)`、`summary()`、`TukeyHSD()`；`p.adjust(p, method = "bonferroni")`
+
+::: {.callout-note appearance="simple"}
+## 代入前半示範
+
+三個年齡層，$k=3$、$N=217$。人數 72、73、72；平均 115.05、122.25、130.70 mmHg。
+
+$$
+SS_B=8844.7,\quad SS_W=48770.0,\quad
+MS_B=\frac{8844.7}{2}=4422.3,\quad
+MS_W=\frac{48770.0}{214}=227.90
+$$
+
+$$
+F=\frac{4422.3}{227.90}=19.4,\qquad df=(2,\ 214),\qquad p<.001
+$$
+
+Tukey，40–59 歲對 21–39 歲：$q_{.95;\,3,\,214}=3.338$。
+
+$$
+s_{ij}=\sqrt{\frac{227.90}{2}\left(\frac{1}{73}+\frac{1}{72}\right)}=1.773,\qquad
+q_{ij}=\frac{7.20}{1.773}=4.06
+$$
+
+信賴區間 $7.20\pm3.338\times1.773$，也就是 1.28 到 13.12 mmHg；校正後 $p=.012$。三對都比一次時，Bonferroni 的臨界值是 $t_{214,\,1-.05/6}=2.41$。
+:::
+
+## 4．雙因子 ANOVA：兩個交叉因子 {#two-way}
+
+**什麼時候用**：每個人同時屬於因子 A 的一個水準和因子 B 的一個水準，想問 A 的效果在 B 的各水準是否一樣，也就是交互作用。
+
+**虛無假設（交互作用）**：A 各水準之間的差，在 B 的每個水準都相同。
+
+A 有 $a$ 個水準、B 有 $b$ 個水準，共 $ab$ 格、$N$ 人。
+
+| 來源 | 自由度 | $F$ |
+| --- | --- | --- |
+| $A$ | $a-1$ | $MS_A/MS_E$ |
+| $B$ | $b-1$ | $MS_B/MS_E$ |
+| $A\times B$ | $(a-1)(b-1)$ | $MS_{AB}/MS_E$ |
+| 格內（殘差） | $N-ab$ | |
+| 總計 | $N-1$ | |
+
+每格人數都是 $n$ 時，$N-ab=ab(n-1)$，就是 Week 11 投影片的寫法。三個 $F$ 都用格內均方 $MS_E=SS_E/(N-ab)$ 當分母。
+
+**每格人數不相等時**，`summary(aov())` 的前兩列會因為 A、B 誰寫在前面而改變，交互作用列不受影響。交互作用的平方和可以看成「加上交互作用之後，殘差少了多少」：
+
+$$
+SS_{AB}=SSE_{\text{加法}}-SSE_{\text{完整}},\qquad
+F_{AB}=\frac{SS_{AB}/\bigl[(a-1)(b-1)\bigr]}{SSE_{\text{完整}}/(N-ab)}
+$$
+
+加法模型是 `y ~ A + B`，完整模型是 `y ~ A * B`。
+
+**R**：`summary(aov(y ~ A * B, data = d))`
+
+::: {.callout-note appearance="simple"}
+## 代入前半示範
+
+性別 $a=2$、年齡層 $b=3$，共 6 格、$N=217$。
+
+$$
+df_{AB}=(2-1)(3-1)=2,\qquad df_E=217-6=211
+$$
+
+$$
+SS_{AB}=1011.6,\quad SS_E=47623.0,\quad
+F_{AB}=\frac{1011.6/2}{47623.0/211}=\frac{505.8}{225.7}=2.24,\quad p=.11
+$$
+
+把公式寫成 `age3 * Gender`，性別那一列的 $F$ 從 0.32 變成 0.60，交互作用列仍是 2.24。
+:::
+
+## 5．配對 t：同一批人量兩次 {#paired}
+
+**什麼時候用**：同一個人量兩次，或兩筆資料一對一配好。先算每一對的差，再對差做單一樣本 t。
+
+**虛無假設**：$H_0:\mu_D=0$
+
+$$
+D_i=x_{i1}-x_{i2},\qquad
+s_D=\sqrt{\frac{\sum_i(D_i-\bar D)^2}{n-1}},\qquad
+\widehat{SE}(\bar D)=\frac{s_D}{\sqrt n}
+$$
+
+$$
+t=\frac{\bar D}{s_D/\sqrt n},\qquad df=n-1
+$$
+
+這裡的 $n$ 是配對數，也就是人數，不是讀值的總筆數。
+
+**R**：`t.test(x1, x2, paired = TRUE)`，結果和 `t.test(x1 - x2, mu = 0)` 相同。
+
+::: {.callout-note appearance="simple"}
+## 代入前半示範
+
+和第 1 節是同一組數字：$\bar D=1.484$、$s_D=5.903$、$n=217$，所以 $t=3.70$、$df=216$。
+
+忘了 `paired = TRUE` 時，R 會改用第 2 節的 Welch 公式，把兩欄當成兩群不同的人：
+
+$$
+\widehat{SE}=\sqrt{\frac{17.16^2}{217}+\frac{16.61^2}{217}}=1.62,\qquad
+t=\frac{1.484}{1.62}=0.92,\qquad df=431.5
+$$
+
+標準誤從 0.40 變成 1.62，因為人與人之間的差距被算進去了，$p$ 從 .00027 變成 .36。
+:::
+
+## 6．重複量測 ANOVA：同一批人量三次以上 {#rm-anova}
+
+**什麼時候用**：$n$ 個人，每人都量了 $k$ 次（$k\ge3$），問 $k$ 次的平均是否都一樣。
+
+**虛無假設**：$H_0:\mu_1=\mu_2=\cdots=\mu_k$
+
+$Y_{ij}$ 是第 $i$ 人第 $j$ 次的讀值；$\bar Y_{i\cdot}$ 是這個人 $k$ 次的平均，$\bar Y_{\cdot j}$ 是第 $j$ 次所有人的平均，$\bar Y_{\cdot\cdot}$ 是總平均。
+
+$$
+\begin{aligned}
+SS_{\text{總}} &= \sum_{i,j}(Y_{ij}-\bar Y_{\cdot\cdot})^2\\
+SS_{\text{受試者}} &= k\sum_i(\bar Y_{i\cdot}-\bar Y_{\cdot\cdot})^2\\
+SS_{\text{時間}} &= n\sum_j(\bar Y_{\cdot j}-\bar Y_{\cdot\cdot})^2\\
+SS_{\text{殘差}} &= SS_{\text{總}}-SS_{\text{受試者}}-SS_{\text{時間}}
+\end{aligned}
+$$
+
+$$
+F=\frac{SS_{\text{時間}}/(k-1)}{SS_{\text{殘差}}/\bigl[(n-1)(k-1)\bigr]},\qquad
+df=\bigl(k-1,\ (n-1)(k-1)\bigr)
+$$
+
+人與人之間的高低放在 $SS_{\text{受試者}}$，不進分母，所以這個 $F$ 比把讀值當成不同的人更敏感。
+
+**球形性與 Greenhouse–Geisser 校正**：把 $k$ 次讀值換成 $q=k-1$ 個正交、長度為 1 的對比，$S$ 是這些對比的樣本共變異矩陣。
+
+$$
+W=\frac{\det(S)}{\bigl(\operatorname{tr}(S)/q\bigr)^q},\qquad
+\hat\epsilon_{\mathrm{GG}}=\frac{\bigl(\operatorname{tr}(S)\bigr)^2}{q\,\operatorname{tr}(S^2)},\qquad
+\frac{1}{q}\le\hat\epsilon_{\mathrm{GG}}\le1
+$$
+
+Mauchly 檢定的 $p$ 小於 .05 時，$F$ 值不變，兩個自由度都乘上 $\hat\epsilon_{\mathrm{GG}}$：
+
+$$
+df_{\mathrm{GG}}=\bigl(\hat\epsilon_{\mathrm{GG}}(k-1),\ \hat\epsilon_{\mathrm{GG}}(n-1)(k-1)\bigr)
+$$
+
+**R**：`fit <- lm(Y ~ 1)`（`Y` 是一人一列、$k$ 欄的矩陣）、`mauchly.test(fit, X = ~1)`、`anova(fit, X = ~1, test = "Spherical")`
+
+::: {.callout-note appearance="simple"}
+## 代入前半示範
+
+$n=217$ 人、$k=3$ 次。三次的平均是 123.95、122.47、121.57 mmHg。
+
+$$
+SS_{\text{時間}}=630.45,\quad SS_{\text{殘差}}=8014.88,\quad
+F=\frac{630.45/2}{8014.88/432}=\frac{315.23}{18.553}=17.0,\quad df=(2,\ 432)
+$$
+
+Mauchly 的 $W=0.958$，$p=.0095$，球形性不成立。$\hat\epsilon_{\mathrm{GG}}=0.959$：
+
+$$
+df_{\mathrm{GG}}=(0.959\times2,\ 0.959\times432)=(1.92,\ 414.4),\qquad p=1.3\times10^{-7}
+$$
+
+如果把 651 筆讀值當成 651 個不同的人做單因子 ANOVA，自由度會變成 $(2,\ 651-3)=(2,\ 648)$，人與人之間的差距全進了分母。
+:::
+
+## 7．Pearson 與 Spearman：兩個數值變項有多相關 {#correlation}
+
+**什麼時候用**：兩個數值變項，問它們一起變動的強度。
+
+**虛無假設**：$H_0:\rho=0$
+
+$$
+r=\frac{1}{n-1}\sum_{i=1}^{n}z_{x,i}\,z_{y,i},\qquad
+t=\frac{r\sqrt{n-2}}{\sqrt{1-r^2}},\qquad df=n-2
+$$
+
+$z_{x,i}=(x_i-\bar x)/s_x$，$z_{y,i}$ 同理。
+
+**$r$ 的信賴區間**用 Fisher $z$ 轉換：先把 $r$ 拉成近似常態，算完區間再轉回來。
+
+$$
+z_r=\frac12\ln\frac{1+r}{1-r},\qquad
+z_r\pm\frac{1.96}{\sqrt{n-3}},\qquad
+r=\frac{e^{2z}-1}{e^{2z}+1}
+$$
+
+**Spearman**：把 $x$、$y$ 各自換成名次，再算 Pearson 的 $r$，得到 $r_s$。用 `exact = FALSE` 時，R 的 $p$ 值來自同一個 $t$ 公式（把 $r$ 換成 $r_s$），$df=n-2$。R 印出的 $S$ 是 $(n^3-n)(1-r_s)/6$。
+
+**R**：`cor.test(~ x + y, data = d)`；Spearman 加 `method = "spearman", exact = FALSE`
+
+::: {.callout-note appearance="simple"}
+## 代入前半示範
+
+年齡和三次平均收縮壓，$n=217$，$r=0.441$。
+
+$$
+t=\frac{0.441\sqrt{215}}{\sqrt{1-0.441^2}}=7.21,\qquad df=215
+$$
+
+$z_r=0.474$，$0.474\pm1.96/\sqrt{214}=0.474\pm0.134$，得 0.340 到 0.608；轉回 $r$ 是 0.33 到 0.54。Spearman 的 $r_s=0.432$，$t=7.03$。
+:::
+
+## 8．簡單線性迴歸：每多一單位差多少 {#regression}
+
+**什麼時候用**：用一個數值變項 $x$ 預測另一個數值變項 $y$，問 $x$ 每多 1 單位，$y$ 的平均差多少。
+
+**模型與虛無假設**：$y=\beta_0+\beta_1x+\varepsilon$，$H_0:\beta_1=0$
+
+$$
+b_1=r\,\frac{s_y}{s_x},\qquad
+b_0=\bar y-b_1\bar x,\qquad
+s_e=\sqrt{\frac{\sum_i(y_i-\hat y_i)^2}{n-2}}
+$$
+
+$$
+\widehat{SE}(b_1)=\frac{s_e}{s_x\sqrt{n-1}},\qquad
+t=\frac{b_1}{\widehat{SE}(b_1)},\qquad df=n-2
+$$
+
+斜率的 95% 信賴區間是 $b_1\pm t_{n-2,\,.975}\,\widehat{SE}(b_1)$；$R^2=r^2$。只有一個解釋變項時，斜率的 $t$ 和第 7 節 Pearson 的 $t$ 相同。
+
+**R**：`fit <- lm(y ~ x, data = d)`、`summary(fit)`、`confint(fit)`
+
+::: {.callout-note appearance="simple"}
+## 代入前半示範
+
+$x$ 是年齡、$y$ 是收縮壓。$r=0.441$，$s_y=16.33$，$s_x=17.31$，$n=217$。
+
+$$
+b_1=0.441\times\frac{16.33}{17.31}=0.416,\qquad
+\widehat{SE}(b_1)=\frac{14.69}{17.31\sqrt{216}}=0.0577,\qquad
+t=\frac{0.416}{0.0577}=7.21
+$$
+
+$df=215$；斜率的信賴區間 0.30 到 0.53 mmHg／歲；$R^2=0.441^2=0.19$。
+:::
+
+## 附：取對數之後怎麼換回倍數 {#log-scale}
+
+資料很偏時，先取以 10 為底的對數再做上面的檢定。檢定統計量和自由度的公式都不變，只是全部在 $\log_{10}$ 的尺度上算。結果要換回原單位時：
+
+- 兩組平均的差 $\bar d=\overline{\log_{10}y}_1-\overline{\log_{10}y}_2$，換回來是 $10^{\bar d}$，意思是兩組的幾何平均相差幾倍。信賴區間的兩端也各自換成 $10^{L}$、$10^{U}$。
+- 配對時，對每一對的對數差做配對 t，換回來的方式相同。
+- $x$、$y$ 都取對數時，斜率 $b_1$ 的意思是比例對比例：$x$ 大 10%，$y$ 是原來的 $1.1^{b_1}$ 倍。
+
+## 9．檢定力與樣本數：下一次研究要收幾個人 {#power}
+
+**要先決定的四個數**：顯著水準 $\alpha$、想要的檢定力 $1-\beta$、想偵測的差 $\delta$、資料的標準差 $\sigma$。配對設計的 $\sigma$ 要用**差值**的標準差 $\sigma_D$。
+
+**常態近似**（Week 10）：
+
+$$
+\text{配對或單一樣本：}\quad
+n\approx\frac{(z_{1-\alpha/2}+z_{1-\beta})^2\,\sigma_D^2}{\delta^2}
+$$
+
+$$
+\text{兩組，每組：}\quad
+n\approx\frac{2\,(z_{1-\alpha/2}+z_{1-\beta})^2\,\sigma^2}{\delta^2}
+=\frac{2\,(z_{1-\alpha/2}+z_{1-\beta})^2}{d^2},\qquad d=\frac{\delta}{\sigma}
+$$
+
+$\alpha=.05$、檢定力 .80 時，$z_{.975}+z_{.80}=1.960+0.842=2.802$。
+
+**改用 t 分布**：把兩個 $z$ 換成 t 的分位數。配對的自由度是 $n-1$，兩組是 $2(n-1)$。自由度要用到 $n$，所以先代一個 $n$ 算出新的 $n$，再代回去，直到不再改變。
+
+$$
+n\approx\frac{(t_{n-1,\,1-\alpha/2}+t_{n-1,\,1-\beta})^2\,\sigma_D^2}{\delta^2}
+$$
+
+**非中心 t**（Week 12；`power.t.test()` 用的就是這個）：先把想偵測的差換成標準誤的單位，
+
+$$
+\text{配對：}\ \lambda_t=\frac{\delta}{\sigma_D/\sqrt n},\ df=n-1;\qquad
+\text{兩組：}\ \lambda_t=\frac{\delta}{\sigma\sqrt{2/n}}=d\sqrt{n/2},\ df=2(n-1)
+$$
+
+$$
+\mathrm{Power}(n)=P_{\lambda_t}\!\left(|T|>t_{df,\,1-\alpha/2}\right),\qquad
+n_{\min}=\min\{n:\mathrm{Power}(n)\ge1-\beta\}
+$$
+
+$P_{\lambda_t}$ 表示 $T$ 服從非中心參數為 $\lambda_t$ 的非中心 t 分布。`power.t.test()` 預設只算 $\lambda_t$ 那一側的尾巴，另一側的機率很小，結果幾乎一樣。
+
+**單因子 ANOVA**（Week 12）：$k$ 組、每組 $n$ 人，效果量 $f$ 是組平均的離散程度除以組內 SD。
+
+$$
+f=\frac{\sqrt{\frac1k\sum_{j=1}^{k}(\mu_j-\bar\mu)^2}}{\sigma},\qquad
+\lambda_F=\sum_{j=1}^{k}\left(\frac{\mu_j-\bar\mu}{\sigma/\sqrt n}\right)^2=k\,n\,f^2
+$$
+
+$$
+\mathrm{Power}(n)=P_{\lambda_F}\!\left(F>F_{1-\alpha;\,k-1,\,k(n-1)}\right)
+$$
+
+**R**：`power.t.test(delta = , sd = , power = 0.80, type = "paired")`；兩組不寫 `type`（預設 `"two.sample"`）；ANOVA 用 `power.anova.test()`
+
+::: {.callout-note appearance="simple"}
+## 代入前半示範
+
+配對設計，偵測第 1 次比第 2 次高 $\delta=2$ mmHg，$\sigma_D=5.903$。
+
+$$
+\text{常態近似：}\ n\approx\frac{2.802^2\times5.903^2}{2^2}=68.4\ \Rightarrow\ 69\text{ 人}
+$$
+
+改用 t 分布：代入 $n=69$（$df=68$）得 70.4；再代入 $n=71$（$df=70$）得 70.3，不再改變，要 71 人。`power.t.test()` 算出 $n=70.3$，也是 71 人。
+
+$$
+n=71:\quad \lambda_t=\frac{2}{5.903/\sqrt{71}}=2.86,\qquad \mathrm{Power}=0.804
+$$
+
+同樣的設定，30 人時檢定力 0.43、60 人時 0.73。t 分布的尾巴比常態厚，所以要的人數比常態近似多一點。
+
+**兩組的例子**（本頁自編）：如果下一次研究要比較女性和男性，想偵測 $\delta=5$ mmHg，用示範資料兩性合併的 SD $\sigma=16.36$：
+
+$$
+n\approx\frac{2\times2.802^2\times16.36^2}{5^2}=168.05\ \Rightarrow\ \text{每組 169 人}
+$$
+
+`power.t.test(delta = 5, sd = 16.36, power = 0.80)` 算出每組 169.0，要收每組 170 人。
+:::
+
+## 資料與參考來源
+
+- 代入的數字都來自前半示範講義的資料 `week13_nhanes_2009_10.csv`（`openintro` 2.5.1 的 `nhanes.samp.adult.500`，2009–10 年調查，去除重複 ID 後三次讀值齊全的 217 人），處理方式和示範講義相同。每一個數字都先用公式手算，再和 R 函數的輸出比對過。
+- 第 9 節兩組的例子（偵測 5 mmHg）是本頁為了示範公式自訂的情境，不是示範講義的分析。
+- IMS 2e：§19.2（單一樣本 t）、§20.3（兩獨立組平均差；保守自由度 $\min(n_1-1,\,n_2-1)$）、§21.3（配對平均差）、§22.2（ANOVA 的 F）、§24.4（斜率的 t 檢定）。
+- Rosner 8e：§8.4（合併變異數的兩樣本 t）、§8.7，pp. 298–304（不等變異數的兩樣本 t 與 Satterthwaite 自由度）、§8.9（比較兩個平均數的樣本數與檢定力）、§11.4 Eq. 11.8（簡單線性迴歸的 t 檢定）、§11.8 Eq. 11.20–11.21（相關係數的 t 檢定與 Fisher $z$ 轉換）、§11.12（秩相關）、§12.6（雙因子 ANOVA）、§12.10（重複量測 ANOVA）。
+- 本課程 Week 6–7（相關與迴歸）、Week 9–10（t 檢定、檢定力與樣本數）、Week 10–11（ANOVA、多重比較、雙因子 ANOVA）、Week 12（效果量與 ANOVA 檢定力、重複量測與球形性）。Tukey–Kramer 的寫法與 Week 11 多重比較計算講義相同。
+- 第 4 節人數不等時以模型比較寫交互作用平方和，是本頁的補充寫法；數值與 R 的 `summary(aov())` 交互作用列一致。
