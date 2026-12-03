@@ -445,7 +445,7 @@ $$
 
 $P_{\lambda_t}$ 表示 $T$ 服從非中心參數為 $\lambda_t$ 的非中心 t 分布。`power.t.test()` 預設只算 $\lambda_t$ 那一側的尾巴，另一側的機率很小，結果幾乎一樣。
 
-**單因子 ANOVA**（Week 12）：$k$ 組、每組 $n$ 人，效果量 $f$ 是組平均的離散程度除以組內 SD。
+**單因子 ANOVA**（Week 12）：$k$ 組、每組 $n$ 人。先猜每一組的母體平均 $\mu_1,\dots,\mu_k$ 和組內 SD $\sigma$。效果量 $f$ 是組平均的離散程度除以組內 SD：
 
 $$
 f=\frac{\sqrt{\frac1k\sum_{j=1}^{k}(\mu_j-\bar\mu)^2}}{\sigma},\qquad
@@ -456,7 +456,23 @@ $$
 \mathrm{Power}(n)=P_{\lambda_F}\!\left(F>F_{1-\alpha;\,k-1,\,k(n-1)}\right)
 $$
 
-**R**：`power.t.test(delta = , sd = , power = 0.80, type = "paired")`；兩組不寫 `type`（預設 `"two.sample"`）；ANOVA 用 `power.anova.test()`
+$P_{\lambda_F}$ 表示 $F$ 服從非中心參數為 $\lambda_F$ 的非中心 F 分布。
+
+ANOVA 沒有像 t 檢定那樣能直接解出 $n$ 的公式。$n$ 一變，分母自由度 $k(n-1)$、臨界值和 $\lambda_F$ 都跟著變，所以要從小的 $n$ 一個一個試：
+
+1. 選一個每組人數 $n$，算出分母自由度 $k(n-1)$。
+2. 在中心 F 分布（虛無假設成立時）找臨界值 $F_{1-\alpha;\,k-1,\,k(n-1)}$。
+3. 算非中心參數 $\lambda_F=k\,n\,f^2$。
+4. 在非中心 F 分布下，算 $F$ 超過臨界值的機率，這就是檢定力。
+5. 檢定力還不到 $1-\beta$，就把 $n$ 加 1，回到第 1 步。第一個達到的 $n$ 就是每組要收的人數，總人數是 $k\,n$。
+
+$$
+n_{\min}=\min\{n:\mathrm{Power}(n)\ge1-\beta\}
+$$
+
+`power.anova.test()` 會自動做這件事。它的 `between.var` 要填 `var(mu)`，也就是組平均用 $k-1$ 當分母的變異數；`within.var` 填 $\sigma^2$。R 算的 $\lambda_F=(k-1)\,n\,\mathrm{var}(\mu)/\sigma^2$，和上面的 $k\,n\,f^2$ 是同一個數。
+
+**R**：`power.t.test(delta = , sd = , power = 0.80, type = "paired")`；兩組不寫 `type`（預設 `"two.sample"`）；ANOVA 用 `power.anova.test(groups = k, between.var = var(mu), within.var = sigma^2, power = 0.80)`
 
 ::: {.callout-note appearance="simple"}
 ## 代入前半示範
@@ -482,6 +498,31 @@ n\approx\frac{2\times2.802^2\times16.36^2}{5^2}=168.05\ \Rightarrow\ \text{每�
 $$
 
 `power.t.test(delta = 5, sd = 16.36, power = 0.80)` 算出每組 169.0，要收每組 170 人。
+
+**單因子 ANOVA 的例子**（本頁自編）：如果下一次研究再比較三個年齡層，假設三組的平均和這次一樣（115.05、122.25、130.70 mmHg），組內 SD 用這次的 $\sqrt{MS_W}=\sqrt{227.90}=15.10$：
+
+$$
+\bar\mu=122.67,\qquad
+f=\frac{\sqrt{\frac13\left[(-7.62)^2+(-0.42)^2+8.04^2\right]}}{15.10}=\frac{6.40}{15.10}=0.424,\qquad
+f^2=0.180
+$$
+
+照上面的步驟，從每組 10 人試起（$k=3$，臨界值用 $\alpha=.05$）：
+
+::: {.table-scroll}
+
+| 每組 $n$ | 分母自由度 $3(n-1)$ | 臨界值 $F_{.95;\,2,\,3(n-1)}$ | $\lambda_F=3\times n\times0.180$ | 檢定力 |
+| ---: | ---: | ---: | ---: | ---: |
+| 10 | 27 | 3.354 | 5.39 | 0.488 |
+| 15 | 42 | 3.220 | 8.09 | 0.689 |
+| 17 | 48 | 3.191 | 9.16 | 0.751 |
+| 18 | 51 | 3.179 | 9.70 | 0.778 |
+| 19 | 54 | 3.168 | 10.24 | 0.802 |
+| 20 | 57 | 3.159 | 10.78 | 0.824 |
+
+:::
+
+18 人時檢定力 0.778，還不到 0.80；19 人時 0.802，所以每組要 19 人，三組共 57 人。`power.anova.test(groups = 3, between.var = var(mu), within.var = 227.90, power = 0.80)` 算出 $n=18.9$，也是每組 19 人。這是假設下一次的組間差和這次一樣大；如果實際的差比較小，$f$ 變小，需要的人數會多很多。
 :::
 
 ## 資料與參考來源

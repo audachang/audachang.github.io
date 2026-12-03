@@ -2693,7 +2693,7 @@ n\approx\frac{(t_{n-1,\,1-\alpha/2}+t_{n-1,\,1-\beta})^2\,\sigma_D^2}{\delta^2}
 n_{\min}=\min\{n:\mathrm{Power}(n)\ge1-\beta\}
 </annotation></semantics></math></p>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><msub><mi>λ</mi><mi>t</mi></msub></msub><annotation encoding="application/x-tex">P_{\lambda_t}</annotation></semantics></math> 表示 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 服從非中心參數為 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\lambda_t</annotation></semantics></math> 的非中心 t 分布。<code>power.t.test()</code> 預設只算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\lambda_t</annotation></semantics></math> 那一側的尾巴，另一側的機率很小，結果幾乎一樣。</p>
-<p><strong>單因子 ANOVA</strong>（Week 12）：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 組、每組 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 人，效果量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 是組平均的離散程度除以組內 SD。</p>
+<p><strong>單因子 ANOVA</strong>（Week 12）：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 組、每組 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 人。先猜每一組的母體平均 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>μ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\mu_1,\dots,\mu_k</annotation></semantics></math> 和組內 SD <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>。效果量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 是組平均的離散程度除以組內 SD：</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mfrac><msqrt><mrow><mfrac><mn>1</mn><mi>k</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>μ</mi><mi>j</mi></msub><mo>−</mo><mover><mi>μ</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></msqrt><mi>σ</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>λ</mi><mi>F</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>μ</mi><mi>j</mi></msub><mo>−</mo><mover><mi>μ</mi><mo accent="true">‾</mo></mover></mrow><mrow><mi>σ</mi><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>k</mi><mspace width="0.167em"></mspace><mi>n</mi><mspace width="0.167em"></mspace><msup><mi>f</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
 f=\frac{\sqrt{\frac1k\sum_{j=1}^{k}(\mu_j-\bar\mu)^2}}{\sigma},\qquad
 \lambda_F=\sum_{j=1}^{k}\left(\frac{\mu_j-\bar\mu}{\sigma/\sqrt n}\right)^2=k\,n\,f^2
@@ -2701,7 +2701,20 @@ f=\frac{\sqrt{\frac1k\sum_{j=1}^{k}(\mu_j-\bar\mu)^2}}{\sigma},\qquad
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>P</mi><msub><mi>λ</mi><mi>F</mi></msub></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo>&gt;</mo><msub><mi>F</mi><mrow><mn>1</mn><mo>−</mo><mi>α</mi><mo>;</mo><mspace width="0.167em"></mspace><mi>k</mi><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="0.167em"></mspace><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
 \mathrm{Power}(n)=P_{\lambda_F}\!\left(F&gt;F_{1-\alpha;\,k-1,\,k(n-1)}\right)
 </annotation></semantics></math></p>
-<p><strong>R</strong>：<code>power.t.test(delta = , sd = , power = 0.80, type = &quot;paired&quot;)</code>；兩組不寫 <code>type</code>（預設 <code>&quot;two.sample&quot;</code>）；ANOVA 用 <code>power.anova.test()</code></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><msub><mi>λ</mi><mi>F</mi></msub></msub><annotation encoding="application/x-tex">P_{\lambda_F}</annotation></semantics></math> 表示 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> 服從非中心參數為 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>F</mi></msub><annotation encoding="application/x-tex">\lambda_F</annotation></semantics></math> 的非中心 F 分布。</p>
+<p>ANOVA 沒有像 t 檢定那樣能直接解出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 的公式。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 一變，分母自由度 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k(n-1)</annotation></semantics></math>、臨界值和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>F</mi></msub><annotation encoding="application/x-tex">\lambda_F</annotation></semantics></math> 都跟著變，所以要從小的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 一個一個試：</p>
+<ol type="1">
+<li>選一個每組人數 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>，算出分母自由度 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k(n-1)</annotation></semantics></math>。</li>
+<li>在中心 F 分布（虛無假設成立時）找臨界值 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><mn>1</mn><mo>−</mo><mi>α</mi><mo>;</mo><mspace width="0.167em"></mspace><mi>k</mi><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="0.167em"></mspace><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><annotation encoding="application/x-tex">F_{1-\alpha;\,k-1,\,k(n-1)}</annotation></semantics></math>。</li>
+<li>算非中心參數 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>F</mi></msub><mo>=</mo><mi>k</mi><mspace width="0.167em"></mspace><mi>n</mi><mspace width="0.167em"></mspace><msup><mi>f</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lambda_F=k\,n\,f^2</annotation></semantics></math>。</li>
+<li>在非中心 F 分布下，算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> 超過臨界值的機率，這就是檢定力。</li>
+<li>檢定力還不到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">1-\beta</annotation></semantics></math>，就把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 加 1，回到第 1 步。第一個達到的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 就是每組要收的人數，總人數是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mspace width="0.167em"></mspace><mi>n</mi></mrow><annotation encoding="application/x-tex">k\,n</annotation></semantics></math>。</li>
+</ol>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mo>min</mo></msub><mo>=</mo><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mi>n</mi><mo>:</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
+n_{\min}=\min\{n:\mathrm{Power}(n)\ge1-\beta\}
+</annotation></semantics></math></p>
+<p><code>power.anova.test()</code> 會自動做這件事。它的 <code>between.var</code> 要填 <code>var(mu)</code>，也就是組平均用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math> 當分母的變異數；<code>within.var</code> 填 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>。R 算的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>F</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>n</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lambda_F=(k-1)\,n\,\mathrm{var}(\mu)/\sigma^2</annotation></semantics></math>，和上面的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mspace width="0.167em"></mspace><mi>n</mi><mspace width="0.167em"></mspace><msup><mi>f</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">k\,n\,f^2</annotation></semantics></math> 是同一個數。</p>
+<p><strong>R</strong>：<code>power.t.test(delta = , sd = , power = 0.80, type = &quot;paired&quot;)</code>；兩組不寫 <code>type</code>（預設 <code>&quot;two.sample&quot;</code>）；ANOVA 用 <code>power.anova.test(groups = k, between.var = var(mu), within.var = sigma^2, power = 0.80)</code></p>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2726,6 +2739,78 @@ n=71:\quad \lambda_t=\frac{2}{5.903/\sqrt{71}}=2.86,\qquad \mathrm{Power}=0.804
 n\approx\frac{2\times2.802^2\times16.36^2}{5^2}=168.05\ \Rightarrow\ \text{每組 169 人}
 </annotation></semantics></math></p>
 <p><code>power.t.test(delta = 5, sd = 16.36, power = 0.80)</code> 算出每組 169.0，要收每組 170 人。</p>
+<p><strong>單因子 ANOVA 的例子</strong>（本頁自編）：如果下一次研究再比較三個年齡層，假設三組的平均和這次一樣（115.05、122.25、130.70 mmHg），組內 SD 用這次的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mi>M</mi><msub><mi>S</mi><mi>W</mi></msub></mrow></msqrt><mo>=</mo><msqrt><mn>227.90</mn></msqrt><mo>=</mo><mn>15.10</mn></mrow><annotation encoding="application/x-tex">\sqrt{MS_W}=\sqrt{227.90}=15.10</annotation></semantics></math>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>μ</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>122.67</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>f</mi><mo>=</mo><mfrac><msqrt><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>7.62</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>0.42</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mn>8.04</mn><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow></msqrt><mn>15.10</mn></mfrac><mo>=</mo><mfrac><mn>6.40</mn><mn>15.10</mn></mfrac><mo>=</mo><mn>0.424</mn><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>f</mi><mn>2</mn></msup><mo>=</mo><mn>0.180</mn></mrow><annotation encoding="application/x-tex">
+\bar\mu=122.67,\qquad
+f=\frac{\sqrt{\frac13\left[(-7.62)^2+(-0.42)^2+8.04^2\right]}}{15.10}=\frac{6.40}{15.10}=0.424,\qquad
+f^2=0.180
+</annotation></semantics></math></p>
+<p>照上面的步驟，從每組 10 人試起（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=3</annotation></semantics></math>，臨界值用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>.05</mn></mrow><annotation encoding="application/x-tex">\alpha=.05</annotation></semantics></math>）：</p>
+<div class="table-scroll">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">每組 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></th>
+<th style="text-align: right;">分母自由度 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">3(n-1)</annotation></semantics></math></th>
+<th style="text-align: right;">臨界值 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><mn>.95</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>2</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><annotation encoding="application/x-tex">F_{.95;\,2,\,3(n-1)}</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>F</mi></msub><mo>=</mo><mn>3</mn><mo>×</mo><mi>n</mi><mo>×</mo><mn>0.180</mn></mrow><annotation encoding="application/x-tex">\lambda_F=3\times n\times0.180</annotation></semantics></math></th>
+<th style="text-align: right;">檢定力</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">3.354</td>
+<td style="text-align: right;">5.39</td>
+<td style="text-align: right;">0.488</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">3.220</td>
+<td style="text-align: right;">8.09</td>
+<td style="text-align: right;">0.689</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">3.191</td>
+<td style="text-align: right;">9.16</td>
+<td style="text-align: right;">0.751</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">3.179</td>
+<td style="text-align: right;">9.70</td>
+<td style="text-align: right;">0.778</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">3.168</td>
+<td style="text-align: right;">10.24</td>
+<td style="text-align: right;">0.802</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">3.159</td>
+<td style="text-align: right;">10.78</td>
+<td style="text-align: right;">0.824</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>18 人時檢定力 0.778，還不到 0.80；19 人時 0.802，所以每組要 19 人，三組共 57 人。<code>power.anova.test(groups = 3, between.var = var(mu), within.var = 227.90, power = 0.80)</code> 算出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>18.9</mn></mrow><annotation encoding="application/x-tex">n=18.9</annotation></semantics></math>，也是每組 19 人。這是假設下一次的組間差和這次一樣大；如果實際的差比較小，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 變小，需要的人數會多很多。</p>
 </div>
 </div>
 </section>
