@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICN International Admission</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&family=Noto+Sans+TC:wght@400;700&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday guide, calm and exact, for prospective students and their professors
+   IDEA a transit-authority route map: three lines into one institute, each with its own colour
+   PICTURE the Fall 2027 application calendar, routes drawn as coloured lines across the months
+   COLOUR deep green ground for the map band, white below; coral, lime and sky as route colours
+   TYPE Inter Tight display + Inter; Noto Sans TC for Chinese; Vazirmatn for Persian
+   LAYOUT title across the top, calendar full width beneath; routes in three columns, stacking on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1915);--ink:light-dark(#10201c,#e6eee9);--mute:light-dark(#4b5d57,#a8b8b1);--line:light-dark(#d9e3df,#25362f);--panel:light-dark(#f1f6f3,#13241f);--green:#00463c;--head:light-dark(#00463c,#9fdcbf);--a:#ff6f59;--b:#d4f06a;--c:#7fd3ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+:lang(zh-Hant) body,body:lang(zh-Hant){font-family:"Noto Sans TC",Inter,system-ui,sans-serif}
+body:lang(fa){font-family:Vazirmatn,Inter,system-ui,sans-serif;line-height:1.8}
+h1,h2,h3{font-family:"Inter Tight","Noto Sans TC",Vazirmatn,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+body:lang(fa) h1,body:lang(fa) h2,body:lang(fa) h3{font-family:Vazirmatn,sans-serif;letter-spacing:0;line-height:1.35}
+body:lang(zh-Hant) h1,body:lang(zh-Hant) h2,body:lang(zh-Hant) h3{font-family:"Noto Sans TC",sans-serif;letter-spacing:0;line-height:1.3}
+h2{font-size:clamp(24px,3vw,32px);color:var(--head)}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.map{background:var(--green);color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-bottom:28px}
+.brand{font-size:15px;color:#cfe6dc}
+.lang{display:flex;gap:6px;flex-wrap:wrap}
+.lang button{font:600 15px/1 Inter,"Noto Sans TC",Vazirmatn,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #6f9c8f;background:transparent;color:#fff;cursor:pointer}
+.lang button[aria-pressed=true]{background:#e6f5c8;color:var(--green);border-color:#e6f5c8}
+.lang button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.map h1{font-size:clamp(32px,5vw,52px);max-width:20ch}
+.lede{font-size:17px;max-width:62ch;color:#dcece5;margin:16px 0 0}
+.cal{margin-top:clamp(28px,4vw,44px);border-top:1px solid #2f6b5e;padding-top:22px}
+.calh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;align-items:baseline;margin-bottom:14px}
+.calh h2{color:#fff;font-size:22px}
+.calh p{margin:0;font-size:14px;color:#b9d6ca}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 20px;align-items:center;padding-block:12px;border-bottom:1px solid #1f5a4d}
+.row:last-child{border-bottom:0}
+.ln{font-weight:600;font-size:15px;line-height:1.35;display:flex;gap:10px;align-items:flex-start}
+.ln i{flex:none;width:14px;height:14px;border-radius:50%;margin-top:3px;background:var(--rc);box-shadow:0 0 0 3px #00463c,0 0 0 5px var(--rc)}
+.tr{position:relative;height:26px}
+.tr::before{content:"";position:absolute;inset-inline:0;top:12px;height:2px;background:#2f6b5e}
+.bar{position:absolute;top:5px;height:16px;border-radius:8px;background:var(--rc)}
+.bar.d{background:repeating-linear-gradient(90deg,var(--rc) 0 10px,transparent 10px 15px);box-shadow:inset 0 0 0 2px var(--rc)}
+.dot{position:absolute;top:4px;width:18px;height:18px;margin-inline-start:-9px;border-radius:50%;background:var(--green);border:4px solid var(--rc)}
+.now{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff;opacity:.85}
+.cap{grid-column:2;font-size:14px;color:#cfe6dc}
+.axis .tr{height:22px}
+.axis .tr::before{display:none}
+.axis span{position:absolute;top:0;font-size:13px;color:#b9d6ca;white-space:nowrap;padding-inline-start:4px;border-inline-start:1px solid #2f6b5e}
+.axis b{position:absolute;top:0;font-size:13px;color:#fff;background:var(--green);padding-inline:4px;transform:translateX(-50%)}
+[dir=rtl] .axis b{transform:translateX(50%)}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}.cap{grid-column:1}.axis .lab{display:none}.axis span:nth-child(even){visibility:hidden}}
+</style>
+<header class="band map">
+ <div class="in">
+  <div class="top">
+   <div class="brand" data-k="brand">Institute of Cognitive Neuroscience, National Central University, Taiwan</div>
+   <nav class="lang" aria-label="Language">
+    <button id="l-en" data-l="en" aria-pressed="true">English</button>
+    <button id="l-zh" data-l="zh" aria-pressed="false" lang="zh-Hant">中文</button>
+    <button id="l-fa" data-l="fa" aria-pressed="false" lang="fa">فارسی</button>
+   </nav>
+  </div>
+  <h1 data-k="h1">Three routes into cognitive neuroscience at NCU</h1>
+  <p class="lede" data-k="lede">International students can join the Institute of Cognitive Neuroscience (ICN) as Master's or PhD students. Every ICN program offers enough English-taught courses to graduate, and scholarships can cover tuition and living costs.</p>
+
+  <section class="cal" aria-labelledby="calh">
+   <div class="calh"><h2 id="calh" data-k="calH">Fall 2027 application calendar</h2><p data-k="calNote">Dashed bars follow last year's dates; official 2027 dates are not announced yet.</p></div>
+   <div class="row axis"><div class="lab"></div><div class="tr" id="axis"></div></div>
+   <div class="row lane" style="--rc:var(--a)" data-bars='[["2027-01-01","2027-03-15",1]]' data-marks='["2027-05-20","2027-09-01"]'>
+    <div class="ln"><i></i><span data-k="laneA">NCU international admission (ICN Master's, ICN PhD, UST PhD)</span></div>
+    <div class="tr"></div>
+    <div class="cap" data-k="laneAcap">Expected Jan 1 to Mar 15, 2027; results about May 20; classes start Sep 1</div>
+   </div>
+   <div class="row lane" style="--rc:var(--b)" data-bars='[["2026-11-01","2027-02-01",0]]' data-marks='["2027-02-01"]'>
+    <div class="ln"><i></i><span data-k="laneB">TIGP Interdisciplinary Neuroscience (PhD)</span></div>
+    <div class="tr"></div>
+    <div class="cap" data-k="laneBcap">Nov 1, 2026 to Feb 1, 2027, 23:59 Taiwan time</div>
+   </div>
+   <div class="row lane" style="--rc:var(--c)" data-bars='[["2027-02-01","2027-03-31",1]]' data-marks='[]'>
+    <div class="ln"><i></i><span data-k="laneC">MOE Taiwan Scholarship (Iranian applicants: Taipei office in Dubai)</span></div>
+    <div class="tr"></div>
+    <div class="cap" data-k="laneCcap">Usually Feb 1 to Mar 31; apply to the university for admission separately</div>
+   </div>
+  </section>
+ </div>
+</header>
+
+<style>
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.route{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.route h3{font-size:21px;display:flex;gap:10px;align-items:flex-start}
+.route h3 i{flex:none;width:16px;height:16px;border-radius:50%;margin-top:4px;background:var(--rc)}
+.tag{margin:6px 0 12px;color:var(--mute);font-size:15px}
+.route ul{margin:0;padding-inline-start:1.1em}
+.route li{margin-bottom:8px}
+@media(max-width:900px){.routes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" aria-labelledby="rh">
+ <div class="in">
+  <h2 id="rh" data-k="routesH">Choose your route</h2>
+  <div class="routes">
+   <article class="route" style="--rc:var(--a)">
+    <h3><i></i><span data-k="rAt">ICN Master's or PhD</span></h3>
+    <p class="tag" data-k="rAg">Through NCU international admission</p>
+    <ul>
+     <li data-k="rA1">Apply online in NCU's international admission system. Paper, late or incomplete applications are not accepted.</li>
+     <li data-k="rA2">You may apply to up to three departments, but can enrol in only one.</li>
+     <li data-k="rA3">Selection is mainly by document review; some programs add a phone or video interview.</li>
+     <li data-k="rA4">Two intakes a year: fall (apply January to March) and spring (apply August to September).</li>
+    </ul>
+   </article>
+   <article class="route" style="--rc:#9bbd2f">
+    <h3><i></i><span data-k="rBt">International PhD Program in Interdisciplinary Neuroscience (UST)</span></h3>
+    <p class="tag" data-k="rBg">Joint PhD of NCU, NYCU and NTHU</p>
+    <ul>
+     <li data-k="rB1">Built on the faculty and labs of NCU's ICN, NYCU's Department of Biological Science and Technology, and NTHU's Institute of Systems Neuroscience.</li>
+     <li data-k="rB2">Welcomes students from life sciences, medicine, information science, engineering, psychology, linguistics and education.</li>
+     <li data-k="rB3">Apply in the same NCU system, on the same dates, as the ICN programs.</li>
+    </ul>
+   </article>
+   <article class="route" style="--rc:#3aa6dc">
+    <h3><i></i><span data-k="rCt">TIGP Interdisciplinary Neuroscience</span></h3>
+    <p class="tag" data-k="rCg">PhD with Academia Sinica, Taipei</p>
+    <ul>
+     <li data-k="rC1">Academia Sinica's international PhD program. NCU's ICN joined in 2019, so ICN faculty can supervise.</li>
+     <li data-k="rC2">Separate application on the TIGP website; deadline Feb 1, 2027; interviews for all applicants.</li>
+     <li data-k="rC3">No application fee, open to all nationalities, with a fellowship (see below).</li>
+    </ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<style>
+.req{background:var(--panel)}
+.req p{max-width:70ch;color:var(--mute);margin:10px 0 20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--bg);border-radius:12px;overflow:hidden}
+th,td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--green);color:#fff;font-weight:600}
+tbody th{font-weight:600}
+td.y{color:var(--head);font-weight:600}
+td.o{color:var(--mute)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.stack th,.stack td{border:0;padding:3px 0}.stack td{display:flex;justify-content:space-between;gap:12px}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400}}
+</style>
+<section class="band req" aria-labelledby="qh">
+ <div class="in">
+  <h2 id="qh" data-k="reqH">What to submit</h2>
+  <p data-k="reqNote">These are the program documents listed in NCU's admission system. Every applicant also submits the university-wide documents: application form, degree certificates, transcripts, financial statement and the others in NCU's admission guidelines.</p>
+  <div class="scroll">
+  <table class="stack" id="reqt">
+   <thead><tr><th data-k="tI">Item</th><th data-k="tM">ICN Master's</th><th data-k="tP">ICN PhD</th><th data-k="tU">UST PhD</th></tr></thead>
+   <tbody>
+    <tr><th data-k="q1">Autobiography</th><td class="y" data-k="req">Required</td><td class="y" data-k="req">Required</td><td class="y" data-k="req">Required</td></tr>
+    <tr><th data-k="q2">Study plan</th><td class="y" data-k="req">Required</td><td class="y" data-k="req">Required</td><td class="y" data-k="req">Required</td></tr>
+    <tr><th data-k="q3">Research proposal</th><td class="y" data-k="req">Required</td><td class="y" data-k="req">Required</td><td class="y" data-k="req">Required</td></tr>
+    <tr><th data-k="q4">Recommendation letters</th><td class="y" data-k="one">1 letter</td><td class="o" data-k="nl">Not listed</td><td class="y" data-k="oneOnly">1 letter only</td></tr>
+    <tr><th data-k="q5">English certificate (CEFR B1 or higher)</th><td class="y" data-k="req">Required</td><td class="y" data-k="req">Required</td><td class="y" data-k="req">Required</td></tr>
+    <tr><th data-k="q6">Related publications</th><td class="o" data-k="opt">Optional</td><td class="o" data-k="opt">Optional</td><td class="o" data-k="opt">Optional</td></tr>
+    <tr><th data-k="q7">Length of study</th><td data-k="y14">1 to 4 years</td><td data-k="y27">2 to 7 years</td><td data-k="y27">2 to 7 years</td></tr>
+    <tr><th data-k="q8">Credits to graduate</th><td data-k="c1">24 (9 required)</td><td data-k="c2">18 (4 required)</td><td data-k="c3">18 (10 required)</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<style>
+.sch{display:grid;gap:0;margin-top:22px;border-top:2px solid var(--head)}
+.s{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.6fr);gap:8px 28px;padding-block:20px;border-bottom:1px solid var(--line)}
+.s h3{font-size:20px;display:flex;gap:10px;align-items:flex-start}
+.s h3 i{flex:none;width:14px;height:14px;border-radius:50%;margin-top:4px;background:var(--rc)}
+.amt{font-family:"Inter Tight",Vazirmatn,"Noto Sans TC",sans-serif;font-size:19px;font-weight:700;line-height:1.35}
+.s p{margin:0}
+.sl{max-width:70ch;margin:10px 0 0}
+@media(max-width:800px){.s{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" aria-labelledby="sh">
+ <div class="in">
+  <h2 id="sh" data-k="schH">Scholarships open to Iranian students</h2>
+  <p class="sl" data-k="schL">None of these three scholarships excludes Iranian citizens. Iranian applicants apply for the government scholarship through Taiwan's office in Dubai, which also covers Iran.</p>
+  <div class="sch">
+   <div class="s" style="--rc:var(--a)">
+    <h3><i></i><span data-k="s1t">NCU International Student Scholarship</span></h3>
+    <p class="amt" data-k="s1a">Up to NT$40,000 a month (PhD) or NT$15,000 (Master's), plus tuition and credit-fee waiver</p>
+    <p data-k="s1h">Apply together with the admission application. Lasts up to 8 semesters (PhD) or 4 (Master's). Later renewals need basic Chinese: one NCU Chinese course or a Chinese certificate.</p>
+   </div>
+   <div class="s" style="--rc:#3aa6dc">
+    <h3><i></i><span data-k="s2t">MOE Taiwan Scholarship</span></h3>
+    <p class="amt" data-k="s2a">Tuition and fees up to NT$40,000 a semester, plus a monthly stipend (NT$20,000 for Master's and PhD students in 2025)</p>
+    <p data-k="s2h">Apply to the Commercial Office of Taipei in Dubai, which handles Iran. The window is usually Feb 1 to Mar 31; the Ministry's site lists no 2027 dates for Dubai yet. You must also apply to NCU for admission. It cannot be combined with the NCU scholarship.</p>
+   </div>
+   <div class="s" style="--rc:#9bbd2f">
+    <h3><i></i><span data-k="s3t">TIGP fellowship</span></h3>
+    <p class="amt" data-k="s3a">NT$40,000 a month in the first year (NT$34,000 + NT$6,000), tax-free</p>
+    <p data-k="s3h">Only for students admitted through TIGP. Later years depend on performance and the supervisor.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.cost{background:var(--panel)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin-top:20px}
+.fg{border-inline-start:3px solid var(--head);padding-inline-start:14px}
+.fg b{display:block;font-family:"Inter Tight",Vazirmatn,"Noto Sans TC",sans-serif;font-size:clamp(22px,3vw,28px);white-space:nowrap}
+.fg span{color:var(--mute);font-size:15px}
+.small{font-size:14px;color:var(--mute);margin:14px 0 0}
+.total{margin-top:14px;font-family:"Inter Tight",Vazirmatn,"Noto Sans TC",sans-serif;font-size:clamp(20px,2.6vw,26px);color:var(--head)}
+</style>
+<section class="band cost" aria-labelledby="ch">
+ <div class="in">
+  <h2 id="ch" data-k="costH">Costs at a glance</h2>
+  <div class="total"><b data-k="kT">First year living on campus, before scholarships: about NT$190,000–280,000</b></div>
+  <div class="figs">
+   <div class="fg"><b>NT$25,700</b><span data-k="k1">Tuition per semester (College of Health Sciences and Technology, which includes ICN), plus NT$3,140 per credit</span></div>
+   <div class="fg"><b>NT$18,400–78,000</b><span data-k="k2">Graduate dormitory per year (two semesters, depending on room type)</span></div>
+   <div class="fg"><b>≈ NT$10,000</b><span data-k="k3">Health insurance in the first year: NT$3,500 for the first six months, then National Health Insurance at NT$826 a month</span></div>
+   <div class="fg"><b>NT$70,000–100,000</b><span data-k="k4">Living costs per year, NCU's own estimate; independent guides put Taiwan at NT$15,000–30,000 a month including rent</span></div>
+  </div>
+  <p class="small" data-k="kN">The total assumes 12 credits a year (a Master's needs 24) and NCU's 2024–25 fees. The NCU scholarship's tuition and credit waiver removes the tuition part. Budget more if you rent off campus.</p>
+ </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:20px}
+.two h3{font-size:18px;margin-bottom:10px}
+.two ul{list-style:none;margin:0;padding:0}
+.two li{padding-block:10px;border-bottom:1px solid var(--line)}
+.two li strong{display:block}
+.two a,.two .v{overflow-wrap:anywhere}
+.v{color:var(--mute)}
+footer{border-top:1px solid var(--line)}
+footer p{margin:0;max-width:75ch;color:var(--mute);font-size:14px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" aria-labelledby="kh">
+ <div class="in">
+  <h2 id="kh" data-k="conH">Contacts and official pages</h2>
+  <div class="two">
+   <div>
+    <h3 data-k="conP">People to write to</h3>
+    <ul>
+     <li><strong data-k="o1">ICN office (Ms. Wang Yu-Shin)</strong><span class="v">ncu5200@ncu.edu.tw, +886-3-422-7151 ext. 65200</span></li>
+     <li><strong data-k="o2">UST PhD program office</strong><span class="v">ust.jrclhc@gmail.com</span></li>
+     <li><strong data-k="o3">NCU Office of International Affairs</strong><span class="v">+886-3-425-4945</span></li>
+    </ul>
+   </div>
+   <div>
+    <h3 data-k="conL">Official pages</h3>
+    <ul>
+     <li><a href="https://cis.ncu.edu.tw/admissions/" data-k="u1">NCU international admission system</a><span class="v" dir="ltr"> cis.ncu.edu.tw/admissions</span></li>
+     <li><a href="https://icn.ncu.edu.tw/" data-k="u2">Institute of Cognitive Neuroscience website</a><span class="v" dir="ltr"> icn.ncu.edu.tw</span></li>
+     <li><a href="https://si.npas.programs.sinica.edu.tw/ins/index.php" data-k="u3">TIGP Interdisciplinary Neuroscience</a><span class="v" dir="ltr"> si.npas.programs.sinica.edu.tw/ins</span></li>
+     <li><a href="https://taiwanscholarship.moe.gov.tw/" data-k="u4">MOE Taiwan Scholarship</a><span class="v" dir="ltr"> taiwanscholarship.moe.gov.tw</span></li>
+     <li><a href="https://oia.ncu.edu.tw/p/412-1026-2205.php?Lang=en" data-k="u5">NCU scholarship rules</a><span class="v" dir="ltr"> oia.ncu.edu.tw</span></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+<style>
+.src{background:var(--panel)}
+.src ol{margin:18px 0 0;padding-inline-start:1.4em;columns:2 26em;column-gap:40px}
+.src li{margin-bottom:12px;break-inside:avoid}
+.src li a{font-weight:600}
+.src li .v{display:block;font-size:14px;overflow-wrap:anywhere}
+</style>
+<section class="band src" aria-labelledby="oh">
+ <div class="in">
+  <h2 id="oh" data-k="srcH">Original sources</h2>
+  <p class="small" data-k="srcN">Every fact on this page comes from one of these pages. The last two items are third-party summaries, used only for the independent living-cost range and the TIGP 2027 dates and stipend.</p>
+  <ol>
+   <li><a href="https://cis.ncu.edu.tw/AdmissionSys/oia/currentPrograms/2027_Spring_Semester_Admission_for_International_Degree_Students" data-k="x1">NCU admission system: programs and required documents (ICN, UST)</a><span class="v" dir="ltr">cis.ncu.edu.tw/AdmissionSys/oia/currentPrograms/…</span></li>
+   <li><a href="https://cis.ncu.edu.tw/admissions/menu.content/view/sn/72" data-k="x2">NCU international admission: important dates and rules</a><span class="v" dir="ltr">cis.ncu.edu.tw/admissions/menu.content/view/sn/72</span></li>
+   <li><a href="https://cis.ncu.edu.tw/admissions/menu.content/view/sn/79" data-k="x3">NCU tuition, credit fees, dormitory, insurance and living costs</a><span class="v" dir="ltr">cis.ncu.edu.tw/admissions/menu.content/view/sn/79</span></li>
+   <li><a href="https://icn.ncu.edu.tw/en-6-detail.php?id=4" data-k="x4">ICN: Master's and PhD programs for international students</a><span class="v" dir="ltr">icn.ncu.edu.tw/en-6-detail.php?id=4</span></li>
+   <li><a href="https://icn.ncu.edu.tw/en-6-detail.php?id=2" data-k="x5">ICN: International PhD Program in Interdisciplinary Neuroscience (UST)</a><span class="v" dir="ltr">icn.ncu.edu.tw/en-6-detail.php?id=2</span></li>
+   <li><a href="https://oia.ncu.edu.tw/p/412-1026-2205.php?Lang=en" data-k="x6">NCU International Student Scholarship</a><span class="v" dir="ltr">oia.ncu.edu.tw/p/412-1026-2205.php</span></li>
+   <li><a href="https://taiwanscholarship.moe.gov.tw/Apply/Enroll/availabilitystatus" data-k="x7">MOE Taiwan Scholarship: offices and application dates (Iran: Dubai)</a><span class="v" dir="ltr">taiwanscholarship.moe.gov.tw/Apply/Enroll/availabilitystatus</span></li>
+   <li><a href="https://www.roc-taiwan.org/cayvr_en/post/10218.html" data-k="x8">Taiwan Scholarship 2025 terms (monthly stipend)</a><span class="v" dir="ltr">roc-taiwan.org/cayvr_en/post/10218.html</span></li>
+   <li><a href="https://tigp.sinica.edu.tw/pages/2797" data-k="x9">TIGP Interdisciplinary Neuroscience: partners, NCU ICN since 2019</a><span class="v" dir="ltr">tigp.sinica.edu.tw/pages/2797</span></li>
+   <li><a href="https://si.npas.programs.sinica.edu.tw/ins/index.php" data-k="x10">TIGP Interdisciplinary Neuroscience program site</a><span class="v" dir="ltr">si.npas.programs.sinica.edu.tw/ins</span></li>
+   <li><a href="https://www.educations.com/countries/taiwan/student-life" data-k="x12">Independent estimate of monthly living costs in Taiwan (third-party)</a><span class="v" dir="ltr">educations.com/countries/taiwan/student-life</span></li>
+   <li><a href="https://opportunitiesnexus.com/taiwan-international-graduate-program-tigp-2027/" data-k="x11">TIGP 2027 dates and stipend (third-party summary)</a><span class="v" dir="ltr">opportunitiesnexus.com</span></li>
+  </ol>
+ </div>
+</section>
+<footer class="band"><div class="in"><p data-k="foot">Compiled on 4 December 2026 from NCU, Academia Sinica and Taiwan Ministry of Education pages. Dates and amounts change every year; check the official pages before applying.</p></div></footer>
+
+<script>
+{
+const T={
+zh:{brand:"國立中央大學 認知神經科學研究所（臺灣）",h1:"進入中央大學認知神經科學研究所的三條路",lede:"外籍生可以申請中央大學認知神經科學研究所（ICN）碩士班或博士班。認知所各學位的英語授課學分足以畢業，獎學金可支應學費與生活費。",calH:"2027 秋季入學申請時程",calNote:"虛線依去年日期推估；2027 年正式日期尚未公告。",laneA:"中央大學外籍生招生（認知所碩士、博士、UST 博士學程）",laneAcap:"預估 2027 年 1 月 1 日至 3 月 15 日；約 5 月 20 日放榜；9 月 1 日入學",laneB:"TIGP 跨領域神經科學（博士）",laneBcap:"2026 年 11 月 1 日至 2027 年 2 月 1 日 23:59（臺灣時間）",laneC:"教育部臺灣獎學金（伊朗申請者：駐杜拜辦事處）",laneCcap:"通常 2 月 1 日至 3 月 31 日；入學申請須另向學校提出",
+routesH:"選擇申請管道",rAt:"認知所碩士班或博士班",rAg:"經中央大學外籍生招生",rA1:"在中央大學外籍生招生系統線上申請；紙本、逾期或文件不齊恕不受理。",rA2:"最多可申請三個系所，但只能擇一就讀。",rA3:"以書面審查為主，部分系所另以電話或視訊面試。",rA4:"每年兩梯：秋季班（1 至 3 月申請）與春季班（8 至 9 月申請）。",rBt:"跨領域神經科學國際博士學位學程（UST）",rBg:"中央、陽明交大、清大合辦博士學程",rB1:"整合中央大學認知所、陽明交大生物科技學系與清大系統神經科學研究所的師資與實驗室。",rB2:"歡迎生命科學、醫學、資訊、工程、心理、語言學與教育等背景的學生。",rB3:"與認知所使用同一套中央大學招生系統與時程。",rCt:"TIGP 跨領域神經科學學程",rCg:"與中研院合作的博士學程（臺北）",rC1:"中研院國際研究生學程；中央大學認知所於 2019 年加入，認知所教師可擔任指導教授。",rC2:"在 TIGP 網站另行申請；截止日 2027 年 2 月 1 日；所有申請者皆須面試。",rC3:"免申請費、不限國籍，並提供研究生獎助（見下方）。",
+reqH:"應繳資料",reqNote:"以下為中央大學招生系統列出的系所資料。所有申請者另須繳交全校共同文件：申請表、學位證書、成績單、財力證明及招生簡章列出的其他文件。",tI:"項目",tM:"認知所碩士",tP:"認知所博士",tU:"UST 博士",q1:"自傳",q2:"讀書計畫",q3:"研究計畫",q4:"推薦信",q5:"英語能力證明（CEFR B1 以上）",q6:"相關學術著作",q7:"修業年限",q8:"畢業學分",req:"必繳",opt:"選繳",nl:"未列",one:"1 封",oneOnly:"僅限 1 封",y14:"1 至 4 年",y27:"2 至 7 年",c1:"24（必修 9）",c2:"18（必修 4）",c3:"18（必修 10）",
+schH:"伊朗學生可申請的獎學金",schL:"以下三項獎學金都未排除伊朗籍學生。伊朗申請者的政府獎學金由駐杜拜的臺灣辦事處受理，該處也負責伊朗業務。",s1t:"中央大學外籍生獎學金",s1a:"博士生每月最高新臺幣 40,000 元、碩士生 15,000 元，另可減免學雜費與學分費",s1h:"與入學申請一併提出。博士最多 8 學期、碩士最多 4 學期。之後續領須具基礎華語：修過一門中央大學華語課或具華語能力證明。",s2t:"教育部臺灣獎學金",s2a:"每學期學雜費最高新臺幣 40,000 元，另有每月生活費（2025 年碩博士生為 20,000 元）",s2h:"向負責伊朗業務的駐杜拜臺北商務辦事處申請，通常為 2 月 1 日至 3 月 31 日；教育部網站目前尚未列出杜拜辦事處 2027 年的日期。須另向中央大學申請入學，且不得與中央大學獎學金同時領取。",s3t:"TIGP 研究生獎助",s3a:"第一年每月新臺幣 40,000 元（34,000 + 6,000），免稅",s3h:"僅限經 TIGP 錄取者；之後年度視表現與指導教授而定。",
+costH:"費用概覽",kT:"住校第一年、未計獎學金：約新臺幣 190,000–280,000 元",k1:"每學期學費（生醫理工學院，含認知所），另加每學分新臺幣 3,140 元",k2:"研究生宿舍每年費用（兩學期，依房型）",k3:"第一年健康保險：前 6 個月新臺幣 3,500 元，之後全民健保每月 826 元",k4:"每年生活費（中央大學自行估計）；其他指南估計臺灣每月約新臺幣 15,000–30,000 元（含房租）",kN:"總額假設每年修 12 學分（碩士須 24 學分），並採中央大學 2024–25 學年收費。中央大學獎學金的學雜費與學分費減免可省下學費部分。若在校外租屋，請多預留預算。",conH:"聯絡方式與官方網頁",conP:"聯絡窗口",conL:"官方網頁",o1:"認知所辦公室（王鈺歆小姐）",o2:"UST 博士學程辦公室",o3:"中央大學國際事務處",u1:"中央大學外籍生招生系統",u2:"認知神經科學研究所網站",u3:"TIGP 跨領域神經科學學程",u4:"教育部臺灣獎學金",u5:"中央大學外籍生獎學金辦法",foot:"資料彙整於 2026 年 12 月 4 日，來源為中央大學、中研院與教育部網頁。日期與金額每年調整，申請前請以官方網頁為準。",
+srcH:"原始資料來源",srcN:"本頁每一項資訊都來自以下網頁。最後兩項為第三方整理，只用於獨立的生活費估計，以及 TIGP 2027 年的日期與獎助金額。",x1:"中央大學招生系統：招生系所與應繳文件（認知所、UST）",x2:"中央大學外籍生招生：重要日程與規定",x3:"中央大學學費、學分費、宿舍、保險與生活費",x4:"認知所：外籍生碩士班與博士班",x5:"認知所：跨領域神經科學國際博士學位學程（UST）",x6:"中央大學外籍生獎學金",x7:"教育部臺灣獎學金：受理單位與申請日期（伊朗：杜拜）",x8:"臺灣獎學金 2025 年條件（每月生活費）",x9:"TIGP 跨領域神經科學：合作單位，認知所 2019 年加入",x10:"TIGP 跨領域神經科學學程網站",x11:"TIGP 2027 年日期與獎助（第三方整理）",x12:"臺灣每月生活費的獨立估計（第三方）",
+months:["11月","12月","1月","2月","3月","4月","5月","6月","7月","8月","9月"],today:"今天"},
+fa:{brand:"مؤسسه علوم اعصاب شناختی، دانشگاه ملی مرکزی تایوان",h1:"سه مسیر برای تحصیل علوم اعصاب شناختی در دانشگاه ملی مرکزی تایوان",lede:"دانشجویان بین‌المللی می‌توانند در مقطع کارشناسی ارشد یا دکتری وارد مؤسسه علوم اعصاب شناختی (ICN) شوند. همه برنامه‌های ICN به اندازه کافی درس انگلیسی‌زبان برای فارغ‌التحصیلی دارند و بورسیه‌ها می‌توانند شهریه و هزینه زندگی را پوشش دهند.",calH:"تقویم پذیرش پاییز 2027",calNote:"نوارهای خط‌چین بر اساس تاریخ‌های سال گذشته است؛ تاریخ‌های رسمی 2027 هنوز اعلام نشده است.",laneA:"پذیرش بین‌المللی NCU (ارشد ICN، دکتری ICN، دکتری UST)",laneAcap:"پیش‌بینی: 1 ژانویه تا 15 مارس 2027؛ اعلام نتایج حدود 20 مه؛ شروع کلاس‌ها 1 سپتامبر",laneB:"برنامه TIGP علوم اعصاب میان‌رشته‌ای (دکتری)",laneBcap:"1 نوامبر 2026 تا 1 فوریه 2027، ساعت 23:59 به وقت تایوان",laneC:"بورسیه وزارت آموزش تایوان (متقاضیان ایرانی: دفتر تایپه در دبی)",laneCcap:"معمولاً 1 فوریه تا 31 مارس؛ درخواست پذیرش دانشگاه جداگانه ارسال می‌شود",
+routesH:"مسیر خود را انتخاب کنید",rAt:"کارشناسی ارشد یا دکتری ICN",rAg:"از طریق پذیرش بین‌المللی NCU",rA1:"درخواست به‌صورت آنلاین در سامانه پذیرش بین‌المللی NCU ثبت می‌شود. درخواست‌های کاغذی، دیرهنگام یا ناقص پذیرفته نمی‌شوند.",rA2:"می‌توانید حداکثر برای سه گروه آموزشی درخواست دهید، اما فقط در یکی ثبت‌نام می‌کنید.",rA3:"گزینش عمدتاً بر اساس بررسی مدارک است؛ برخی برنامه‌ها مصاحبه تلفنی یا تصویری نیز دارند.",rA4:"سالی دو نوبت پذیرش: پاییز (درخواست در ژانویه تا مارس) و بهار (درخواست در اوت تا سپتامبر).",rBt:"برنامه بین‌المللی دکتری علوم اعصاب میان‌رشته‌ای (UST)",rBg:"دکتری مشترک NCU، NYCU و NTHU",rB1:"بر پایه استادان و آزمایشگاه‌های ICN در NCU، گروه علوم و فناوری زیستی NYCU و مؤسسه علوم اعصاب سیستمی NTHU.",rB2:"پذیرای دانشجویانی از رشته‌های علوم زیستی، پزشکی، علوم اطلاعات، مهندسی، روان‌شناسی، زبان‌شناسی و علوم تربیتی.",rB3:"درخواست از همان سامانه NCU و در همان بازه زمانی برنامه‌های ICN ثبت می‌شود.",rCt:"TIGP علوم اعصاب میان‌رشته‌ای",rCg:"دکتری با آکادمی سینیکا، تایپه",rC1:"برنامه بین‌المللی دکتری آکادمی سینیکا. ICN دانشگاه NCU از سال 2019 به آن پیوسته و استادان ICN می‌توانند راهنمای رساله باشند.",rC2:"درخواست جداگانه در وب‌سایت TIGP؛ مهلت 1 فوریه 2027؛ مصاحبه برای همه متقاضیان.",rC3:"بدون هزینه درخواست، برای همه ملیت‌ها، همراه با کمک‌هزینه تحصیلی (پایین‌تر را ببینید).",
+reqH:"مدارک لازم",reqNote:"این‌ها مدارک ویژه برنامه‌ها در سامانه پذیرش NCU است. هر متقاضی باید مدارک عمومی دانشگاه را نیز ارسال کند: فرم درخواست، مدارک تحصیلی، ریز نمرات، گواهی تمکن مالی و موارد دیگر مندرج در راهنمای پذیرش NCU.",tI:"مورد",tM:"ارشد ICN",tP:"دکتری ICN",tU:"دکتری UST",q1:"زندگی‌نامه خودنوشت",q2:"برنامه مطالعاتی",q3:"پیشنهاده پژوهشی",q4:"توصیه‌نامه",q5:"مدرک زبان انگلیسی (CEFR B1 یا بالاتر)",q6:"مقالات علمی مرتبط",q7:"طول دوره",q8:"واحد لازم برای فارغ‌التحصیلی",req:"الزامی",opt:"اختیاری",nl:"ذکر نشده",one:"1 نامه",oneOnly:"فقط 1 نامه",y14:"1 تا 4 سال",y27:"2 تا 7 سال",c1:"24 (9 واحد الزامی)",c2:"18 (4 واحد الزامی)",c3:"18 (10 واحد الزامی)",
+schH:"بورسیه‌های قابل دسترس برای دانشجویان ایرانی",schL:"هیچ‌یک از این سه بورسیه شهروندان ایرانی را مستثنا نمی‌کند. متقاضیان ایرانی بورسیه دولتی را از طریق دفتر تایوان در دبی، که امور ایران را نیز بر عهده دارد، درخواست می‌کنند.",s1t:"بورسیه دانشجویان بین‌المللی NCU",s1a:"تا 40,000 دلار تایوان در ماه (دکتری) یا 15,000 (ارشد)، به‌همراه معافیت از شهریه و هزینه واحد",s1h:"همراه با درخواست پذیرش ثبت می‌شود. حداکثر 8 نیم‌سال (دکتری) یا 4 نیم‌سال (ارشد). برای تمدید در ادامه، زبان چینی پایه لازم است: گذراندن یک درس چینی در NCU یا ارائه گواهی زبان چینی.",s2t:"بورسیه تایوان وزارت آموزش (MOE)",s2a:"شهریه و هزینه‌ها تا 40,000 دلار تایوان در هر نیم‌سال، به‌همراه کمک‌هزینه ماهانه (در 2025 برای ارشد و دکتری 20,000 دلار تایوان)",s2h:"درخواست به دفتر بازرگانی تایپه در دبی ارسال می‌شود که مسئول امور ایران است. بازه معمول 1 فوریه تا 31 مارس است و سایت وزارت آموزش هنوز تاریخ‌های 2027 را برای دبی اعلام نکرده است. درخواست پذیرش NCU نیز جداگانه لازم است. این بورسیه با بورسیه NCU قابل جمع نیست.",s3t:"کمک‌هزینه TIGP",s3a:"40,000 دلار تایوان در ماه در سال اول (34,000 + 6,000)، معاف از مالیات",s3h:"فقط برای پذیرفته‌شدگان TIGP. سال‌های بعد به عملکرد و استاد راهنما بستگی دارد.",
+costH:"هزینه‌ها به‌طور خلاصه",kT:"سال اول با اقامت در خوابگاه، بدون بورسیه: حدود 190,000 تا 280,000 دلار تایوان",k1:"شهریه هر نیم‌سال (دانشکده علوم و فناوری سلامت، شامل ICN)، به‌علاوه 3,140 دلار تایوان برای هر واحد",k2:"خوابگاه تحصیلات تکمیلی در سال (دو نیم‌سال، بسته به نوع اتاق)",k3:"بیمه درمانی در سال اول: 3,500 دلار تایوان برای شش ماه نخست، سپس بیمه ملی سلامت ماهانه 826 دلار تایوان",k4:"هزینه زندگی در سال، برآورد خود NCU؛ راهنماهای مستقل هزینه زندگی در تایوان را با احتساب اجاره ماهانه 15,000 تا 30,000 دلار تایوان برآورد می‌کنند",kN:"این جمع با فرض 12 واحد در سال (ارشد 24 واحد لازم دارد) و تعرفه‌های 2024–2025 NCU محاسبه شده است. معافیت شهریه و هزینه واحد در بورسیه NCU بخش شهریه را حذف می‌کند. اگر خارج از دانشگاه اجاره می‌کنید، بودجه بیشتری در نظر بگیرید.",conH:"تماس و صفحات رسمی",conP:"افراد و دفاتر",conL:"صفحات رسمی",o1:"دفتر ICN (خانم Wang Yu-Shin)",o2:"دفتر برنامه دکتری UST",o3:"دفتر امور بین‌الملل NCU",u1:"سامانه پذیرش بین‌المللی NCU",u2:"وب‌سایت مؤسسه علوم اعصاب شناختی",u3:"TIGP علوم اعصاب میان‌رشته‌ای",u4:"بورسیه تایوان (وزارت آموزش)",u5:"مقررات بورسیه NCU",foot:"گردآوری‌شده در 4 دسامبر 2026 از صفحات NCU، آکادمی سینیکا و وزارت آموزش تایوان. تاریخ‌ها و مبالغ هر سال تغییر می‌کنند؛ پیش از درخواست، صفحات رسمی را بررسی کنید.",
+srcH:"منابع اصلی",srcN:"همه اطلاعات این صفحه از صفحات زیر گرفته شده است. دو مورد آخر خلاصه‌هایی از منابع غیررسمی است و فقط برای برآورد مستقل هزینه زندگی و تاریخ‌ها و کمک‌هزینه TIGP در 2027 استفاده شده است.",x1:"سامانه پذیرش NCU: برنامه‌ها و مدارک لازم (ICN، UST)",x2:"پذیرش بین‌المللی NCU: تاریخ‌های مهم و قوانین",x3:"شهریه، هزینه واحد، خوابگاه، بیمه و هزینه زندگی در NCU",x4:"ICN: برنامه‌های ارشد و دکتری برای دانشجویان بین‌المللی",x5:"ICN: برنامه بین‌المللی دکتری علوم اعصاب میان‌رشته‌ای (UST)",x6:"بورسیه دانشجویان بین‌المللی NCU",x7:"بورسیه تایوان وزارت آموزش: دفاتر و تاریخ‌های درخواست (ایران: دبی)",x8:"شرایط بورسیه تایوان 2025 (کمک‌هزینه ماهانه)",x9:"TIGP علوم اعصاب میان‌رشته‌ای: شرکا، عضویت ICN از 2019",x10:"وب‌سایت برنامه TIGP علوم اعصاب میان‌رشته‌ای",x11:"تاریخ‌ها و کمک‌هزینه TIGP در 2027 (خلاصه غیررسمی)",x12:"برآورد مستقل هزینه زندگی ماهانه در تایوان (غیررسمی)",
+months:["نوامبر","دسامبر","ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر"],today:"امروز"}
+};
+const EN={months:["Nov","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep"],today:"Today"};
+const nodes=[...document.querySelectorAll("[data-k]")];
+nodes.forEach(n=>{if(!(n.dataset.k in EN))EN[n.dataset.k]=n.textContent});
+T.en=EN;
+const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const S=pd("2026-11-01"),E=pd("2027-10-01");
+const pct=d=>Math.max(0,Math.min(100,(d-S)/(E-S)*100));
+const now=new Date();const tn=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const showNow=tn>=S&&tn<E;
+function lanes(){
+ document.querySelectorAll(".lane").forEach(l=>{
+  const tr=l.querySelector(".tr");
+  const bars=JSON.parse(l.dataset.bars),marks=JSON.parse(l.dataset.marks);
+  tr.innerHTML=bars.map(([a,b,d])=>`<span class="bar${d?" d":""}" style="inset-inline-start:${pct(pd(a))}%;width:${pct(pd(b))-pct(pd(a))}%"></span>`).join("")
+   +marks.map(m=>`<span class="dot" style="inset-inline-start:${pct(pd(m))}%"></span>`).join("")
+   +(showNow?`<span class="now" style="inset-inline-start:${pct(tn)}%"></span>`:"");
+ });
+}
+function axis(L){
+ const ax=document.getElementById("axis");
+ ax.innerHTML=L.months.map((m,i)=>`<span style="inset-inline-start:${pct(new Date(2026,10+i,1))}%">${m}</span>`).join("")
+  +(showNow?`<b style="inset-inline-start:${pct(tn)}%;top:24px">${L.today}</b>`:"");
+}
+function stackLabels(){
+ const t=document.getElementById("reqt");const h=[...t.rows[0].cells].map(c=>c.textContent);
+ [...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>{if(c.tagName==="TD")c.dataset.l=h[i]}));
+}
+function setLang(k){
+ if(!T[k])k="en";const L=T[k];
+ document.documentElement.lang=k==="zh"?"zh-Hant":k;
+ document.documentElement.dir=k==="fa"?"rtl":"ltr";
+ nodes.forEach(n=>{const v=L[n.dataset.k];if(v!=null)n.textContent=v});
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===k)));
+ axis(L);stackLabels();
+ try{localStorage.setItem("icnLang",k)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.l;setLang(k);if(location.hash!=="#"+k)history.replaceState(null,"","#"+k)}));
+window.addEventListener("hashchange",()=>setLang(location.hash.slice(1)));
+lanes();
+let start=location.hash.slice(1);
+if(!T[start]){try{start=localStorage.getItem("icnLang")||"en"}catch(e){start="en"}}
+setLang(start);
+}
+</script>
+</body>
+</html>
