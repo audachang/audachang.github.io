@@ -80,7 +80,7 @@ th { color: var(--muted); font-weight: normal; }
 .toc .no { color: var(--muted); white-space: nowrap; min-width: 4.5em; font-size: .85rem; }
 .toc .t { flex: 1; }
 .toc small { display: block; color: var(--muted); font-size: .75rem; line-height: 1.6; margin-top: .15em; }
-.toc .tag { font-size: .7rem; white-space: nowrap; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: .05em .7em; }
+.toc .tag { margin-left: .8em; font-size: .7rem; white-space: nowrap; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: .05em .7em; }
 .toc .ready .tag { color: var(--accent); border-color: var(--accent); }
 .toc .todo .t { color: var(--muted); }
 .toc .ready a:hover .t { color: var(--accent); }
