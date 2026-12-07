@@ -30,7 +30,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Noto Serif TC", "Source Han Serif TC", "Songti TC", "PMingLiU", serif;
+  font-family: "Noto Serif TC", "Source Han Serif TC", "思源宋體", "Songti TC", "PMingLiU", "新細明體", serif;
+  font-weight: 400;
   line-height: 1.9;
   -webkit-text-size-adjust: 100%;
 }
@@ -55,13 +56,13 @@ a { color: var(--accent); }
 }
 .sizer button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
 .page { max-width: var(--measure); margin: 0 auto; padding: 2.2rem 1.2rem 4rem; }
-h1 { font-size: 1.7rem; line-height: 1.4; margin: .2rem 0 .6rem; letter-spacing: .02em; }
+h1 { font-weight: 700; font-size: 1.7rem; line-height: 1.4; margin: .2rem 0 .6rem; letter-spacing: .02em; }
 .book-title { font-size: 2.2rem; margin-top: 1rem; }
 .kicker { color: var(--muted); letter-spacing: .3em; margin: 0; font-size: .85rem; }
 .byline { color: var(--muted); margin: 0 0 2.2rem; font-size: .9rem; }
 .lede { color: var(--muted); }
 h2 {
-  font-size: 1.2rem; margin: 2.8rem 0 1rem; padding-top: .4rem;
+  font-weight: 700; font-size: 1.2rem; margin: 2.8rem 0 1rem; padding-top: .4rem;
   border-top: 1px solid var(--rule); letter-spacing: .05em;
 }
 p { margin: 0 0 1.15em; }
@@ -74,10 +75,17 @@ th, td { text-align: left; padding: .5em .6em; border-bottom: 1px solid var(--ru
 th { color: var(--muted); font-weight: normal; }
 .refs { font-size: .78rem; line-height: 1.6; padding-left: 1.4em; color: var(--muted); }
 .refs li { margin-bottom: .6em; }
-.toc { list-style: none; padding: 0; }
-.toc a { display: flex; gap: 1em; padding: .8em 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
-.toc .no { color: var(--muted); white-space: nowrap; }
-.toc a:hover .t { color: var(--accent); }
+.toc { list-style: none; padding: 0; margin: 0; }
+.toc li > a, .toc li > div { display: flex; align-items: baseline; gap: 1em; padding: .75em 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+.toc .no { color: var(--muted); white-space: nowrap; min-width: 4.5em; font-size: .85rem; }
+.toc .t { flex: 1; }
+.toc small { display: block; color: var(--muted); font-size: .75rem; line-height: 1.6; margin-top: .15em; }
+.toc .tag { font-size: .7rem; white-space: nowrap; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: .05em .7em; }
+.toc .ready .tag { color: var(--accent); border-color: var(--accent); }
+.toc .todo .t { color: var(--muted); }
+.toc .ready a:hover .t { color: var(--accent); }
+.toc .part { display: flex; gap: 1em; align-items: baseline; margin-top: 2rem; padding-bottom: .3em; border-bottom: 2px solid var(--ink); font-weight: 700; letter-spacing: .15em; }
+.toc .part .no { color: var(--ink); font-size: 1rem; min-width: 4.5em; }
 .pager { margin-top: 3rem; font-size: .9rem; }
 @media print {
   .bar, .pager { display: none; }
