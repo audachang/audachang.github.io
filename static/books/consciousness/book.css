@@ -88,7 +88,7 @@ th { color: var(--muted); font-weight: normal; }
 .toc .ready a:hover .t { color: var(--accent); }
 .toc .part { display: flex; gap: 1em; align-items: baseline; margin-top: 2rem; padding-bottom: .3em; border-bottom: 2px solid var(--ink); font-weight: 700; letter-spacing: .15em; }
 .toc .part .no { color: var(--ink); font-size: 1rem; min-width: 4.5em; }
-.pager { margin-top: 3rem; font-size: .9rem; }
+.pager { margin-top: 3rem; font-size: .9rem; display: flex; justify-content: space-between; gap: 1em; flex-wrap: wrap; }
 @media print {
   .bar, .pager { display: none; }
   html { font-size: 12pt; }
