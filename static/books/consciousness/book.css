@@ -7,14 +7,15 @@
   --card: #ffffff;
   --measure: 36em;
 }
+html[data-theme="white"] {
+  --bg: #ffffff; --ink: #1f1f1f; --muted: #6b6b6b; --rule: #e6e6e6; --accent: #8a3b1f; --card: #ffffff;
+}
+html[data-theme="dark"] {
+  --bg: #1b1916; --ink: #e9e4da; --muted: #a59d90; --rule: #3a352e; --accent: #e0a07f; --card: #f4f1ea;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1b1916;
-    --ink: #e9e4da;
-    --muted: #a59d90;
-    --rule: #3a352e;
-    --accent: #e0a07f;
-    --card: #f4f1ea;
+  html:not([data-theme]) {
+    --bg: #1b1916; --ink: #e9e4da; --muted: #a59d90; --rule: #3a352e; --accent: #e0a07f; --card: #f4f1ea;
   }
 }
 html { font-size: 21px; }
@@ -47,14 +48,15 @@ a { color: var(--accent); }
   font-size: 15px;
 }
 .bar .home { color: var(--ink); text-decoration: none; letter-spacing: .1em; }
-.sizer { display: flex; gap: .3rem; }
-.sizer button {
+.tools { display: flex; gap: .9rem; }
+.sizer, .themer { display: flex; gap: .3rem; }
+.sizer button, .themer button {
   font: inherit; font-size: 14px;
   min-width: 2.2rem; min-height: 2rem;
   border: 1px solid var(--rule); border-radius: 6px;
   background: transparent; color: var(--muted); cursor: pointer;
 }
-.sizer button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+.sizer button[aria-pressed="true"], .themer button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
 .page { max-width: var(--measure); margin: 0 auto; padding: 2.2rem 1.2rem 4rem; }
 h1 { font-weight: 700; font-size: 1.7rem; line-height: 1.4; margin: .2rem 0 .6rem; letter-spacing: .02em; }
 .book-title { font-size: 2.2rem; margin-top: 1rem; }
@@ -90,4 +92,15 @@ th { color: var(--muted); font-weight: normal; }
 @media print {
   .bar, .pager { display: none; }
   html { font-size: 12pt; }
+}
+.themer button { display: inline-flex; align-items: center; justify-content: center; gap: .3em; }
+.themer .sw { width: .8em; height: .8em; border-radius: 50%; border: 1px solid #9a9286; display: inline-block; }
+.themer [data-theme-set="paper"] .sw { background: #faf8f3; }
+.themer [data-theme-set="white"] .sw { background: #ffffff; }
+.themer [data-theme-set="dark"] .sw { background: #1b1916; }
+@media (max-width: 520px) {
+  .tools { gap: .5rem; }
+  .bar .home { font-size: 14px; }
+  .sizer button, .themer button { min-width: 1.9rem; padding: 0 .3em; }
+  .themer .lbl { display: none; }
 }

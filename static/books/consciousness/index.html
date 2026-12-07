@@ -9,16 +9,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="book.css?v=20261207b">
-<script>try{var s=localStorage.getItem('book-size');if(s)document.documentElement.dataset.size=s;}catch(e){}</script>
+<link rel="stylesheet" href="book.css?v=20261207c">
+<script>try{var s=localStorage.getItem('book-size');if(s)document.documentElement.dataset.size=s;var t=localStorage.getItem('book-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
 <header class="bar">
   <a class="home" href="./">意識之書</a>
+  <div class="tools">
+  <div class="themer" role="group" aria-label="底色">
+    <button type="button" data-theme-set="paper" aria-label="米色底"><span class="sw"></span><span class="lbl">米</span></button>
+    <button type="button" data-theme-set="white" aria-label="白色底"><span class="sw"></span><span class="lbl">白</span></button>
+    <button type="button" data-theme-set="dark" aria-label="深色底"><span class="sw"></span><span class="lbl">夜</span></button>
+  </div>
   <div class="sizer" role="group" aria-label="字級">
     <button type="button" data-set="s" aria-label="小字">小</button>
     <button type="button" data-set="m" aria-label="中字">中</button>
     <button type="button" data-set="l" aria-label="大字">大</button>
+  </div>
   </div>
 </header>
 <main class="page">
@@ -54,6 +61,6 @@
   <li class="todo"><div><span class="no">終章</span><span class="t">回到踢到桌腳的那一刻<small>已解釋的、未解釋的，以及下一步</small></span><span class="tag">撰寫中</span></div></li>
 </ol>
 </main>
-<script src="book.js?v=20261207b"></script>
+<script src="book.js?v=20261207c"></script>
 </body>
 </html>
