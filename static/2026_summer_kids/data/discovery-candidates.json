@@ -1,10 +1,10 @@
 {
   "meta": {
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-07",
     "status": "checked",
     "reviewPolicy": "Candidates are discovered automatically from Brave Search and official-looking sources. Review each candidate before approving it into activities.json.",
-    "lastMessage": "1 new candidate(s) discovered.",
-    "updatedAtTime": "18:01",
+    "lastMessage": "2 new candidate(s) discovered.",
+    "updatedAtTime": "18:00",
     "timeZone": "Asia/Taipei",
     "timeZoneLabel": "台灣時間"
   },
@@ -1808,6 +1808,54 @@
           "2026-11-30"
         ],
         "contentHash": "1a153ac95d96b22b"
+      }
+    },
+    {
+      "id": "candidate-taoyuan-c486646f79",
+      "city": "桃園",
+      "status": "candidate",
+      "title": "【實體活動/需報名】⭐2026開心Fun暑假，家庭好時光⭐",
+      "url": "https://family.tycg.gov.tw/News_Content.aspx?n=8304&s=1630462",
+      "sourceTitle": "Tycg",
+      "description": "🎬 親子電影營–用電影開啟親子對話 報名連結：https://reurl.cc/R2Q5G6 · 【桃園市政府家庭教育中心】暑期活動來囉🎉 · ⭐2026開心Fun暑假，家庭好時光⭐",
+      "dateSnippets": [],
+      "reason": "Brave Search result matched official domain and summer/kids activity keywords.",
+      "discoveredAt": "2026-12-07",
+      "pageCheck": {
+        "ok": false,
+        "status": 404,
+        "dateSnippets": [],
+        "contentHash": "c7397f66bc8ce01f"
+      }
+    },
+    {
+      "id": "candidate-taoyuan-ce79578c4d",
+      "city": "桃園",
+      "status": "candidate",
+      "title": "桃園市政府文化局",
+      "url": "https://culture.tycg.gov.tw/default.aspx",
+      "sourceTitle": "Tycg",
+      "description": "文化節慶: 2026桃園兒藝節-GOOGLEBANNER-W250XH250-V2 桃園兒童藝術節 · 桃園地景藝術節_文化局官網用_0918_V4 地景藝術節 · 主視覺_正方 大溪大禧 · 更多文化節慶",
+      "dateSnippets": [
+        "12月3日",
+        "12/9",
+        "1月9日",
+        "12月18日",
+        "12/10"
+      ],
+      "reason": "Brave Search result matched official domain and summer/kids activity keywords.",
+      "discoveredAt": "2026-12-07",
+      "pageCheck": {
+        "ok": true,
+        "status": 200,
+        "dateSnippets": [
+          "12月3日",
+          "12/9",
+          "1月9日",
+          "12月18日",
+          "12/10"
+        ],
+        "contentHash": "574982be405664be"
       }
     }
   ]
