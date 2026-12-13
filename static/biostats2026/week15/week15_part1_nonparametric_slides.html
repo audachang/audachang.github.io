@@ -1153,8 +1153,10 @@ line-height: 1.35;
 .reveal #w11-mc-10b .column img { max-height: 270px; }
 
 .reveal #w15-tree-overview .main-visual img { max-height: 540px; }
-.reveal :is(#w15-tree-numeric, #w15-tree-other) table { width: 100%; font-size: 22px; margin-top: .1em; }
-.reveal :is(#w15-tree-numeric, #w15-tree-other) table :is(th, td) { padding: .22em .35em; }
+.reveal :is(#w15-tree-numeric, #w15-tree-other, #w15-outline, #w15-pros-cons) table { width: 100%; font-size: 22px; margin-top: .1em; }
+.reveal :is(#w15-tree-numeric, #w15-tree-other, #w15-outline, #w15-pros-cons) table :is(th, td) { padding: .22em .35em; }
+.reveal :is(#w15-outline, #w15-pros-cons) table { font-size: 25px; }
+.reveal #w15-outline table td:first-child { white-space: nowrap; }
 @media screen and (min-width: 601px), screen and (orientation: landscape) {
 .reveal #w11-tw-10 blockquote { box-sizing: border-box; width: 100%; margin: 0; }
 .reveal #w11-tw-10 .column :is(p, li) { font-size: 25px; line-height: 1.32; }
@@ -1264,9 +1266,91 @@ html.week14-portrait .reveal .controls .navigate-right { margin-right: 0; }
 <ul>
 <li>先只數快慢，再把差距大小排成<strong>名次</strong>（rank），看名次能補上什麼。</li>
 <li>和上週一樣先問：如果沒有差異，原本<strong>預期</strong>看到什麼？這週比預期和實際的<strong>名次和</strong>。</li>
-<li>只用方向、或只用方向和名次的檢定，不必先假設資料是常態，叫<strong>無母數方法</strong>。</li>
-<li>路線：一組 → 兩組 → 三組以上。</li>
+<li>只用方向、或只用方向和名次的檢定，叫<strong>無母數方法</strong>。先看今天要走的路線。</li>
 </ul>
+</div>
+</section>
+<section id="w15-outline" class="slide level2">
+<h2>今天的路線：先談為什麼不先假設分配，再依設計走五種檢定</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 43%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>段落</th>
+<th>要回答的問題</th>
+<th>無母數方法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. 有母數 vs 無母數</td>
+<td>什麼時候不先假設資料的分配？</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>2. 一組和基準值比</td>
+<td>只看方向？還是連差距的名次一起看？</td>
+<td>符號檢定、符號等級檢定</td>
+</tr>
+<tr class="odd">
+<td>3. 兩組・同一批人（成對）</td>
+<td>前後相減，回到一組差值</td>
+<td>差值的符號、符號等級</td>
+</tr>
+<tr class="even">
+<td>4. 兩組・不同的人（獨立）</td>
+<td>兩組合併排名</td>
+<td>Wilcoxon 等級和檢定</td>
+</tr>
+<tr class="odd">
+<td>5. 三組以上・不同的人</td>
+<td>把各組名次和的差距合成一個數</td>
+<td>Kruskal–Wallis</td>
+</tr>
+<tr class="even">
+<td>6. 三次以上・同一批人</td>
+<td>每人只和自己比，人內排名</td>
+<td>Friedman</td>
+</tr>
+<tr class="odd">
+<td>7. 優缺點與整理</td>
+<td>什麼時候值得用？代價是什麼？</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<div class="section-ref">
+<p>單元架構參考盧子彬〈無母數統計〉單元簡介講義（臺大流行病學與預防醫學研究所，CC BY-NC-SA 3.0）；Pagano &amp; Gauvreau (2000)。</p>
+</div>
+</section>
+<section id="w15-param-vs-nonparam" class="slide level2">
+<h2>有母數方法先指定資料的分配；無母數方法不先指定</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>有母數（有分配假設）</strong></p>
+<ul>
+<li>分配已知或可以合理假設：身高（常態）、每年颱風個數（Poisson）、臨床試驗成功人數（二項）。</li>
+<li>檢定分配的參數，例如平均 <span class="math inline">\(\mu\)</span>、比例 <span class="math inline">\(p\)</span>。</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>無母數（不先指定分配）</strong></p>
+<ul>
+<li>分配不清楚，或明顯不是常態，例如有兩個高峰的檢驗值。</li>
+<li>樣本很小，難以檢查分配。</li>
+<li>改用正負號或名次，問中位數或位置。</li>
+</ul>
+</div></div>
+<div class="fragment">
+<ul>
+<li>為什麼看中位數？資料 1、1、1、3、3、3、100：平均 16，中位數 3。一個極端值就把平均拉走。</li>
+</ul>
+</div>
+<div class="section-ref">
+<p>改寫自盧子彬〈無母數統計〉單元簡介講義第 4、5、7 頁（CC BY-NC-SA 3.0）。</p>
 </div>
 </section>
 <section id="w15-single-data" class="slide level2 visual-slide">
@@ -1725,6 +1809,45 @@ Q&amp;=\frac{12}{bk(k+1)}\sum R_j^2-3b(k+1)\\
 </ul>
 <div class="section-ref">
 <p>R 檔 <code>week15_r_examples.R</code> 第 5 段；精確 <span class="math inline">\(p\)</span> 為本課以 R 逐一列舉計算。</p>
+</div>
+</section>
+<section id="w15-pros-cons" class="slide level2">
+<h2>無母數方法條件少，代價是檢定力和解讀範圍</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>優點</th>
+<th>缺點</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>不必指定資料的分配</td>
+<td>資料其實接近常態時，檢定力較弱</td>
+</tr>
+<tr class="even">
+<td>小樣本也能列舉出精確 <span class="math inline">\(p\)</span></td>
+<td>回答名次或中位數的位置，不直接給「差幾秒」</td>
+</tr>
+<tr class="odd">
+<td>不被極端值牽動（44 → 60，<span class="math inline">\(H\)</span> 不變）</td>
+<td>同分很多時，要校正變異數</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>一般無法處理交互作用（例如雙因子）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>不是「沒有假設」：每人的觀測仍要獨立；符號等級仍要差值對稱。</li>
+</ul>
+<div class="section-ref">
+<p>改寫自盧子彬〈無母數統計〉單元簡介講義第 33–34 頁（CC BY-NC-SA 3.0）。</p>
 </div>
 </section>
 <section id="w15-part1-recap" class="slide level2">

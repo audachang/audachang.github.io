@@ -1153,8 +1153,10 @@ line-height: 1.35;
 .reveal #w11-mc-10b .column img { max-height: 270px; }
 
 .reveal #w15-tree-overview .main-visual img { max-height: 540px; }
-.reveal :is(#w15-tree-numeric, #w15-tree-other) table { width: 100%; font-size: 22px; margin-top: .1em; }
-.reveal :is(#w15-tree-numeric, #w15-tree-other) table :is(th, td) { padding: .22em .35em; }
+.reveal :is(#w15-tree-numeric, #w15-tree-other, #w15-outline, #w15-pros-cons) table { width: 100%; font-size: 22px; margin-top: .1em; }
+.reveal :is(#w15-tree-numeric, #w15-tree-other, #w15-outline, #w15-pros-cons) table :is(th, td) { padding: .22em .35em; }
+.reveal :is(#w15-outline, #w15-pros-cons) table { font-size: 25px; }
+.reveal #w15-outline table td:first-child { white-space: nowrap; }
 @media screen and (min-width: 601px), screen and (orientation: landscape) {
 .reveal #w11-tw-10 blockquote { box-sizing: border-box; width: 100%; margin: 0; }
 .reveal #w11-tw-10 .column :is(p, li) { font-size: 25px; line-height: 1.32; }
