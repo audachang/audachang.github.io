@@ -1260,13 +1260,13 @@ html.week14-portrait .reveal .controls .navigate-right { margin-right: 0; }
 <h2>只數快慢，會漏掉差了多少</h2>
 <ul>
 <li>10 人的操作用時和標準 40 秒比：8 人比較快，2 人比較慢。</li>
-<li>慢的兩人如果只慢 1、2 秒，或是全班慢最多的兩人，都算「8 比 2」。這兩種情況該讀成一樣嗎？</li>
+<li>慢的兩人如果只慢 1、2 秒，或是離 40 秒最遠的兩人剛好都偏慢，都算「8 比 2」。這兩種情況該讀成一樣嗎？</li>
 </ul>
 <div class="fragment">
 <ul>
 <li>先只數快慢，再把差距大小排成<strong>名次</strong>（rank），看名次能補上什麼。</li>
 <li>和上週一樣先問：如果沒有差異，原本<strong>預期</strong>看到什麼？這週比預期和實際的<strong>名次和</strong>。</li>
-<li>只用方向、或只用方向和名次的檢定，叫<strong>無母數方法</strong>。先看今天要走的路線。</li>
+<li>這些方法為什麼叫<strong>無母數</strong>？先看今天要走的路線。</li>
 </ul>
 </div>
 </section>
@@ -1328,25 +1328,26 @@ html.week14-portrait .reveal .controls .navigate-right { margin-right: 0; }
 </div>
 </section>
 <section id="w15-param-vs-nonparam" class="slide level2">
-<h2>有母數方法先指定資料的分配；無母數方法不先指定</h2>
+<h2>有母數與無母數方法對原始資料的要求不同</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<p><strong>有母數（有分配假設）</strong></p>
+<p><strong>有母數</strong></p>
 <ul>
-<li>分配已知或可以合理假設：身高（常態）、每年颱風個數（Poisson）、臨床試驗成功人數（二項）。</li>
-<li>檢定分配的參數，例如平均 <span class="math inline">\(\mu\)</span>、比例 <span class="math inline">\(p\)</span>。</li>
+<li>先指定資料的分配模型，例如用平均 <span class="math inline">\(\mu\)</span> 和變異數 <span class="math inline">\(\sigma^2\)</span> 描述的常態模型。</li>
+<li>再用資料估計或檢定其中的量。</li>
+<li>例：身高（常態）、每年颱風個數（Poisson）、臨床試驗成功人數（二項）。</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<p><strong>無母數（不先指定分配）</strong></p>
+<p><strong>無母數</strong></p>
 <ul>
-<li>分配不清楚，或明顯不是常態，例如有兩個高峰的檢驗值。</li>
-<li>樣本很小，難以檢查分配。</li>
-<li>改用正負號或名次，問中位數或位置。</li>
+<li>本節的符號與名次檢定，不必指定原始秒數的完整分配形式。</li>
+<li>依研究設計和虛無假設，用正負號或名次建立檢定。</li>
+<li>例：有兩個高峰的檢驗值，很難套上常態模型。</li>
 </ul>
 </div></div>
 <div class="fragment">
 <ul>
-<li>為什麼看中位數？資料 1、1、1、3、3、3、100：平均 16，中位數 3。一個極端值就把平均拉走。</li>
+<li>1、1、1、3、3、3、100：平均 16，中位數 3。想描述中心時，這兩個量各告訴你什麼？</li>
 </ul>
 </div>
 <div class="section-ref">
@@ -1537,7 +1538,7 @@ html.week14-portrait .reveal .controls .navigate-right { margin-right: 0; }
 </tbody>
 </table>
 <ul>
-<li>三種都要每人的觀測獨立。</li>
+<li>共用前提：不同受試者之間獨立。</li>
 </ul>
 </div><div class="column" style="width:45%;">
 <div class="quarto-figure quarto-figure-center">
@@ -1547,11 +1548,9 @@ html.week14-portrait .reveal .controls .navigate-right { margin-right: 0; }
 </figure>
 </div>
 </div></div>
-<div class="fragment">
 <ul>
-<li>符號和符號等級叫<strong>無母數檢定</strong>（nonparametric tests）：用正負號或名次建立檢定，不必先指定資料服從常態模型。</li>
+<li>目標是平均快幾秒，看哪一列？只問哪邊比較常見呢？</li>
 </ul>
-</div>
 <div class="section-ref">
 <p>本課整理。示意圖為模擬資料。</p>
 </div>
@@ -1812,42 +1811,38 @@ Q&amp;=\frac{12}{bk(k+1)}\sum R_j^2-3b(k+1)\\
 </div>
 </section>
 <section id="w15-pros-cons" class="slide level2">
-<h2>無母數方法條件少，代價是檢定力和解讀範圍</h2>
+<h2>用方向或名次時，要知道留下了什麼</h2>
 <table class="caption-top">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 45%">
+<col style="width: 54%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>優點</th>
-<th>缺點</th>
+<th>得到什麼</th>
+<th>代價或限制</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>不必指定資料的分配</td>
-<td>資料其實接近常態時，檢定力較弱</td>
+<td>不必指定原始資料的完整分配</td>
+<td>只用方向或名次，捨去部分原始數值資訊</td>
 </tr>
 <tr class="even">
-<td>小樣本也能列舉出精確 <span class="math inline">\(p\)</span></td>
-<td>回答名次或中位數的位置，不直接給「差幾秒」</td>
+<td>有些小樣本設計可列舉正負號或組別標籤，求精確 <span class="math inline">\(p\)</span></td>
+<td>統計量和 <span class="math inline">\(p\)</span> 不能讀成差幾秒；問平均快幾秒，另報平均差與區間</td>
 </tr>
 <tr class="odd">
-<td>不被極端值牽動（44 → 60，<span class="math inline">\(H\)</span> 不變）</td>
-<td>同分很多時，要校正變異數</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>一般無法處理交互作用（例如雙因子）</td>
+<td>只要排序沒變，名次統計量不變（44 → 60）</td>
+<td>本節的單因子與人內排名檢定，不能直接檢定雙因子交互作用</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>不是「沒有假設」：每人的觀測仍要獨立；符號等級仍要差值對稱。</li>
+<li>不是「沒有假設」：不同受試者仍要獨立；符號等級仍要差值對稱。</li>
 </ul>
 <div class="section-ref">
-<p>改寫自盧子彬〈無母數統計〉單元簡介講義第 33–34 頁（CC BY-NC-SA 3.0）。</p>
+<p>參考盧子彬〈無母數統計〉單元簡介講義第 33–34 頁改寫（CC BY-NC-SA 3.0）。</p>
 </div>
 </section>
 <section id="w15-part1-recap" class="slide level2">
