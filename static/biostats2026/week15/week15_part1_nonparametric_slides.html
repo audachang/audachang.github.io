@@ -1321,6 +1321,11 @@ html.week14-portrait .reveal .controls .navigate-right { margin-right: 0; }
 <td>什麼時候值得用？代價是什麼？</td>
 <td>—</td>
 </tr>
+<tr class="even">
+<td>8. R 實作</td>
+<td>用 R 重算五種設計，對照手算</td>
+<td>R 檔第 1–5 段</td>
+</tr>
 </tbody>
 </table>
 <div class="section-ref">
@@ -1477,10 +1482,9 @@ html.week14-portrait .reveal .controls .navigate-right { margin-right: 0; }
 </section>
 <section id="w15-single-r" class="slide level2">
 <h2>同一份資料，三種方法給出三個 <span class="math inline">\(p\)</span> 值</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href aria-label="1"></a>gain <span class="ot">&lt;-</span> <span class="dv">40</span> <span class="sc">-</span> <span class="fu">c</span>(<span class="dv">39</span>, <span class="dv">36</span>, <span class="dv">34</span>, <span class="dv">32</span>, <span class="dv">29</span>, <span class="dv">26</span>, <span class="dv">22</span>, <span class="dv">19</span>, <span class="dv">42</span>, <span class="dv">49</span>)   <span class="co"># 正＝比標準快</span></span>
-<span id="cb1-2"><a href aria-label="2"></a><span class="fu">binom.test</span>(<span class="fu">sum</span>(gain <span class="sc">&gt;</span> <span class="dv">0</span>), <span class="fu">sum</span>(gain <span class="sc">!=</span> <span class="dv">0</span>), <span class="at">p =</span> <span class="fl">0.5</span>)</span>
-<span id="cb1-3"><a href aria-label="3"></a><span class="fu">wilcox.test</span>(gain, <span class="at">mu =</span> <span class="dv">0</span>, <span class="at">exact =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1-4"><a href aria-label="4"></a><span class="fu">t.test</span>(gain, <span class="at">mu =</span> <span class="dv">0</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>同樣 10 人，同樣的差值，三種方法各算一次：</li>
+</ul>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1503,8 +1507,11 @@ html.week14-portrait .reveal .controls .navigate-right { margin-right: 0; }
 </tr>
 </tbody>
 </table>
+<ul>
+<li>不要看到三個 <span class="math inline">\(p\)</span> 就挑最小的報：三種方法問的問題不同。</li>
+</ul>
 <div class="section-ref">
-<p>R 檔 <code>week15_r_examples.R</code> 第 1 段；R 4.6.1 執行結果。</p>
+<p>R 4.6.1 執行結果；程式在本 Part 最後的 R 實作（R 檔第 1 段）。</p>
 </div>
 </section>
 <section id="w15-three-questions" class="slide level2 visual-slide">
@@ -1615,20 +1622,6 @@ html.week14-portrait .reveal .controls .navigate-right { margin-right: 0; }
 <p>資料檔 <code>week15_paired_times.csv</code>；R 4.6.1 執行結果。</p>
 </div>
 </section>
-<section id="w15-paired-r" class="slide level2">
-<h2>在 R 裡先排除零差</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href aria-label="1"></a>pt <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;week15_paired_times.csv&quot;</span>)</span>
-<span id="cb2-2"><a href aria-label="2"></a>d <span class="ot">&lt;-</span> pt<span class="sc">$</span>before <span class="sc">-</span> pt<span class="sc">$</span>after                       <span class="co"># 正＝變快</span></span>
-<span id="cb2-3"><a href aria-label="3"></a><span class="fu">binom.test</span>(<span class="fu">sum</span>(d <span class="sc">&gt;</span> <span class="dv">0</span>), <span class="fu">sum</span>(d <span class="sc">!=</span> <span class="dv">0</span>), <span class="at">p =</span> <span class="fl">0.5</span>)    <span class="co"># 9 of 10, p = .021</span></span>
-<span id="cb2-4"><a href aria-label="4"></a><span class="fu">wilcox.test</span>(d[d <span class="sc">!=</span> <span class="dv">0</span>], <span class="at">mu =</span> <span class="dv">0</span>, <span class="at">exact =</span> <span class="cn">TRUE</span>)    <span class="co"># V = 45, p = .084</span></span>
-<span id="cb2-5"><a href aria-label="5"></a><span class="fu">t.test</span>(pt<span class="sc">$</span>before, pt<span class="sc">$</span>after, <span class="at">paired =</span> <span class="cn">TRUE</span>)      <span class="co"># 3.18 秒, p = .071</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>沒變的人沒有方向：符號和符號等級只用 10 人；配對 <span class="math inline">\(t\)</span> 用 11 人（0 也是一個差值）。</li>
-</ul>
-<div class="section-ref">
-<p>R 檔 <code>week15_r_examples.R</code> 第 2 段；R 4.6.1 執行結果。</p>
-</div>
-</section>
 <section id="w15-two-ranks" class="slide level2 visual-slide">
 <h2>兩組・不同的人：兩組合併排名</h2>
 <div class="main-visual">
@@ -1650,19 +1643,13 @@ html.week14-portrait .reveal .controls .navigate-right { margin-right: 0; }
 <section id="w15-rank-sum" class="slide level2">
 <h2>等級和檢定：252 種分法中只有 14 種這麼極端</h2>
 <ul>
-<li>和第 14 週 Fisher 一樣：兩法沒差時，10 人分成兩組 5 人的 252 種方式機會相同。</li>
-<li>A 的名次和 ≤ 18 或另一端一樣極端的分法共 14 種：雙尾 <span class="math inline">\(p=14/252=.056\)</span>。</li>
-<li>在 .05 水準下，等級和檢定的證據不足。</li>
+<li><p>和第 14 週 Fisher 一樣：兩法沒差時，10 人分成兩組 5 人的 252 種方式機會相同。</p></li>
+<li><p>A 的名次和 ≤ 18 或另一端一樣極端的分法共 14 種：雙尾 <span class="math inline">\(p=14/252=.056\)</span>。</p></li>
+<li><p>在 .05 水準下，等級和檢定的證據不足。</p></li>
+<li><p>這是 Wilcoxon 等級和（rank-sum）檢定，又稱 Mann–Whitney。兩組形狀相近時，才說成位置差。</p></li>
 </ul>
-<div class="fragment">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href aria-label="1"></a><span class="fu">wilcox.test</span>(time <span class="sc">~</span> method, <span class="at">data =</span> two, <span class="at">exact =</span> <span class="cn">TRUE</span>)   <span class="co"># W = 3, p = .056</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>W = 18 − 15：R 先減掉 A 最小可能的名次和 15。</li>
-<li>Wilcoxon 等級和（rank-sum）檢定，又稱 Mann–Whitney。形狀相近才說成位置差。</li>
-</ul>
-</div>
 <div class="section-ref">
-<p>R 檔 <code>week15_r_examples.R</code> 第 3 段；R 4.6.1 執行結果。</p>
+<p>自編教學例；分法以本課列舉計算。</p>
 </div>
 </section>
 <section id="w15-three-ranks" class="slide level2 visual-slide">
@@ -1689,15 +1676,12 @@ H=\frac{12}{N(N+1)}\sum\frac{R_j^2}{n_j}-3(N+1)
 =\frac{12}{12\times13}\cdot\frac{11^2+26^2+41^2}{4}-3\times13=8.65
 \]</span></p>
 <ul>
-<li>像第 14 週的卡方：差距合成一個數，自由度 3 − 1 = 2，看右尾。</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href aria-label="1"></a><span class="fu">kruskal.test</span>(time <span class="sc">~</span> method, <span class="at">data =</span> three)   <span class="co"># chi-squared = 8.65, df = 2, p = .013</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li><span class="math inline">\(p=.013\)</span> 是卡方近似。組別標籤可交換時列出 34,650 種分法，精確 <span class="math inline">\(p=.0014\)</span>。</li>
-<li>整體有差異，還不能說是哪兩組不同。</li>
+<li><p>像第 14 週的卡方：差距合成一個數，自由度 3 − 1 = 2，看右尾。</p></li>
+<li><p><span class="math inline">\(p=.013\)</span> 是卡方近似。組別標籤可交換時列出 34,650 種分法，精確 <span class="math inline">\(p=.0014\)</span>。</p></li>
+<li><p>整體有差異，還不能說是哪兩組不同。</p></li>
 </ul>
 <div class="section-ref">
-<p>R 檔 <code>week15_r_examples.R</code> 第 4 段；精確 <span class="math inline">\(p\)</span> 為本課以 R 逐一列舉計算。</p>
+<p>卡方近似 <span class="math inline">\(p\)</span> 為 R 4.6.1 結果；精確 <span class="math inline">\(p\)</span> 為本課以 R 逐一列舉計算。</p>
 </div>
 </section>
 <section id="w15-outlier" class="slide level2 visual-slide">
@@ -1720,7 +1704,7 @@ H=\frac{12}{N(N+1)}\sum\frac{R_j^2}{n_j}-3(N+1)
 </ul>
 </div>
 <div class="section-ref">
-<p>R 檔 <code>week15_r_examples.R</code> 第 4 段；R 4.6.1 執行結果。</p>
+<p>R 4.6.1 執行結果；本 Part 最後的 R 實作會自己改一次。</p>
 </div>
 </section>
 <section id="w15-friedman-data" class="slide level2">
@@ -1800,14 +1784,12 @@ Q&amp;=\frac{12}{bk(k+1)}\sum R_j^2-3b(k+1)\\
 &amp;=\frac{12}{6\times3\times4}(18^2+11^2+7^2)-3\times6\times4=10.33
 \end{aligned}
 \]</span></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href aria-label="1"></a><span class="fu">friedman.test</span>(sec <span class="sc">~</span> time_pt <span class="sc">|</span> id, <span class="at">data =</span> rm3)   <span class="co"># chi-squared = 10.33, df = 2, p = .0057</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li><code>| id</code>：同一人的三列在人內排名次。</li>
 <li><span class="math inline">\(p=.0057\)</span> 是卡方近似；人內標籤可交換時列出 46,656 種，精確 <span class="math inline">\(p=.0017\)</span>。</li>
 <li>至少一個時間點的用時分布和其他不同。</li>
 </ul>
 <div class="section-ref">
-<p>R 檔 <code>week15_r_examples.R</code> 第 5 段；精確 <span class="math inline">\(p\)</span> 為本課以 R 逐一列舉計算。</p>
+<p>卡方近似 <span class="math inline">\(p\)</span> 為 R 4.6.1 結果；精確 <span class="math inline">\(p\)</span> 為本課以 R 逐一列舉計算。</p>
 </div>
 </section>
 <section id="w15-pros-cons" class="slide level2">
@@ -1885,10 +1867,128 @@ Q&amp;=\frac{12}{bk(k+1)}\sum R_j^2-3b(k+1)\\
 </table>
 <ul>
 <li>先看設計和研究問題，不是先看哪個 <span class="math inline">\(p\)</span> 比較小。</li>
-<li>Part 2 把這張表接回全學期的分類樹，再用第 13 週的 NHANES 資料逐片葉子讀 R 輸出。</li>
+<li>概念講完了。接下來打開 R，把五種設計重算一次，對照剛才的手算。</li>
 </ul>
 <div class="section-ref">
 <p>本課整理。</p>
+</div>
+</section>
+<section id="w15-r-intro" class="slide level2">
+<h2>R 實作：用 R 重算剛才五種設計</h2>
+<ul>
+<li>把 <code>week15_r_examples.R</code> 和 <code>week15_paired_times.csv</code> 放在同一個資料夾。</li>
+<li>RStudio：Session → Set Working Directory → To Source File Location。</li>
+<li>每一段先跑，再對照前面手算的數字：</li>
+</ul>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>R 檔</th>
+<th>設計</th>
+<th>對照</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第 1 段</td>
+<td>一組和基準值比</td>
+<td>8 of 10；名次和 47</td>
+</tr>
+<tr class="even">
+<td>第 2 段</td>
+<td>兩組・同一批人</td>
+<td>符號用 10 人，配對 <span class="math inline">\(t\)</span> 用 11 人</td>
+</tr>
+<tr class="odd">
+<td>第 3 段</td>
+<td>兩組・不同的人</td>
+<td>A 的名次和 18</td>
+</tr>
+<tr class="even">
+<td>第 4 段</td>
+<td>三組以上・不同的人</td>
+<td><span class="math inline">\(H=8.65\)</span>；44 改成 60</td>
+</tr>
+<tr class="odd">
+<td>第 5 段</td>
+<td>三次以上・同一批人</td>
+<td>名次和 18、11、7；<span class="math inline">\(Q=10.33\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="section-ref">
+<p>R 檔 <code>week15_r_examples.R</code> 前半第 1–5 段。</p>
+</div>
+</section>
+<section id="w15-r-single" class="slide level2">
+<h2>R 第 1 段：三行程式對應三種方法</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href aria-label="1"></a>gain <span class="ot">&lt;-</span> <span class="dv">40</span> <span class="sc">-</span> single                                  <span class="co"># 正＝比標準快</span></span>
+<span id="cb1-2"><a href aria-label="2"></a><span class="fu">binom.test</span>(<span class="fu">sum</span>(gain <span class="sc">&gt;</span> <span class="dv">0</span>), <span class="fu">sum</span>(gain <span class="sc">!=</span> <span class="dv">0</span>), <span class="at">p =</span> <span class="fl">0.5</span>)   <span class="co"># 8 of 10, p = .109</span></span>
+<span id="cb1-3"><a href aria-label="3"></a><span class="fu">rank</span>(<span class="fu">abs</span>(gain))                                      <span class="co"># 差距大小的名次</span></span>
+<span id="cb1-4"><a href aria-label="4"></a><span class="fu">wilcox.test</span>(gain, <span class="at">mu =</span> <span class="dv">0</span>, <span class="at">exact =</span> <span class="cn">TRUE</span>)              <span class="co"># V = 47, p = .049</span></span>
+<span id="cb1-5"><a href aria-label="5"></a><span class="fu">t.test</span>(gain, <span class="at">mu =</span> <span class="dv">0</span>)                                 <span class="co"># 平均 7.2, p = .036</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>sum(gain != 0)</code> 是有方向的人數，也就是二項分布的 <span class="math inline">\(n\)</span>。</li>
+<li>R 報的 <span class="math inline">\(V\)</span> 就是比較快的人拿到的名次和 47。</li>
+</ul>
+<div class="section-ref">
+<p>R 檔 <code>week15_r_examples.R</code> 第 1 段；R 4.6.1 執行結果。</p>
+</div>
+</section>
+<section id="w15-paired-r" class="slide level2">
+<h2>R 第 2 段：同一批人，先排除零差</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href aria-label="1"></a>pt <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;week15_paired_times.csv&quot;</span>)</span>
+<span id="cb2-2"><a href aria-label="2"></a>d <span class="ot">&lt;-</span> pt<span class="sc">$</span>before <span class="sc">-</span> pt<span class="sc">$</span>after                       <span class="co"># 正＝變快</span></span>
+<span id="cb2-3"><a href aria-label="3"></a><span class="fu">binom.test</span>(<span class="fu">sum</span>(d <span class="sc">&gt;</span> <span class="dv">0</span>), <span class="fu">sum</span>(d <span class="sc">!=</span> <span class="dv">0</span>), <span class="at">p =</span> <span class="fl">0.5</span>)    <span class="co"># 9 of 10, p = .021</span></span>
+<span id="cb2-4"><a href aria-label="4"></a><span class="fu">wilcox.test</span>(d[d <span class="sc">!=</span> <span class="dv">0</span>], <span class="at">mu =</span> <span class="dv">0</span>, <span class="at">exact =</span> <span class="cn">TRUE</span>)    <span class="co"># V = 45, p = .084</span></span>
+<span id="cb2-5"><a href aria-label="5"></a><span class="fu">t.test</span>(pt<span class="sc">$</span>before, pt<span class="sc">$</span>after, <span class="at">paired =</span> <span class="cn">TRUE</span>)      <span class="co"># 3.18 秒, p = .071</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>沒變的人沒有方向：符號和符號等級只用 10 人；配對 <span class="math inline">\(t\)</span> 用 11 人（0 也是一個差值）。</li>
+</ul>
+<div class="section-ref">
+<p>R 檔 <code>week15_r_examples.R</code> 第 2 段；R 4.6.1 執行結果。</p>
+</div>
+</section>
+<section id="w15-r-two" class="slide level2">
+<h2>R 第 3 段：R 報的 W 是名次和減掉最小可能值</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href aria-label="1"></a><span class="fu">rank</span>(two<span class="sc">$</span>time)                                       <span class="co"># 10 人合併排名</span></span>
+<span id="cb3-2"><a href aria-label="2"></a><span class="fu">tapply</span>(<span class="fu">rank</span>(two<span class="sc">$</span>time), two<span class="sc">$</span>method, sum)              <span class="co"># A 18, B 37</span></span>
+<span id="cb3-3"><a href aria-label="3"></a><span class="fu">wilcox.test</span>(time <span class="sc">~</span> method, <span class="at">data =</span> two, <span class="at">exact =</span> <span class="cn">TRUE</span>) <span class="co"># W = 3, p = .056</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><span class="math inline">\(W=18-15=3\)</span>：15 是 A 最小可能的名次和（1 + … + 5）。</li>
+<li><span class="math inline">\(p=.056\)</span> 和手算的 <span class="math inline">\(14/252\)</span> 相同。</li>
+</ul>
+<div class="section-ref">
+<p>R 檔 <code>week15_r_examples.R</code> 第 3 段；R 4.6.1 執行結果。</p>
+</div>
+</section>
+<section id="w15-r-three" class="slide level2">
+<h2>R 第 4 段：自己把 44 改成 60，H 不變、F 變小</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href aria-label="1"></a><span class="fu">kruskal.test</span>(time <span class="sc">~</span> method, <span class="at">data =</span> three)        <span class="co"># chi-squared = 8.65, p = .013</span></span>
+<span id="cb4-2"><a href aria-label="2"></a><span class="fu">summary</span>(<span class="fu">aov</span>(time <span class="sc">~</span> method, <span class="at">data =</span> three))        <span class="co"># F = 12.9</span></span>
+<span id="cb4-3"><a href aria-label="3"></a></span>
+<span id="cb4-4"><a href aria-label="4"></a>three60 <span class="ot">&lt;-</span> three</span>
+<span id="cb4-5"><a href aria-label="5"></a>three60<span class="sc">$</span>time[three60<span class="sc">$</span>time <span class="sc">==</span> <span class="dv">44</span>] <span class="ot">&lt;-</span> <span class="dv">60</span></span>
+<span id="cb4-6"><a href aria-label="6"></a><span class="fu">kruskal.test</span>(time <span class="sc">~</span> method, <span class="at">data =</span> three60)      <span class="co"># 8.65，不變</span></span>
+<span id="cb4-7"><a href aria-label="7"></a><span class="fu">summary</span>(<span class="fu">aov</span>(time <span class="sc">~</span> method, <span class="at">data =</span> three60))      <span class="co"># F = 5.96</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>kruskal.test</code> 印的 chi-squared 就是 <span class="math inline">\(H\)</span>；<span class="math inline">\(p\)</span> 是卡方近似。</li>
+</ul>
+<div class="section-ref">
+<p>R 檔 <code>week15_r_examples.R</code> 第 4 段；R 4.6.1 執行結果。</p>
+</div>
+</section>
+<section id="w15-r-friedman" class="slide level2">
+<h2>R 第 5 段：<code>| id</code> 告訴 R 要在每個人之內排名</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href aria-label="1"></a>within_rank <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">apply</span>(<span class="fu">as.matrix</span>(wide[, <span class="sc">-</span><span class="dv">1</span>]), <span class="dv">1</span>, rank))   <span class="co"># 每人之內排 1–3</span></span>
+<span id="cb5-2"><a href aria-label="2"></a><span class="fu">colSums</span>(within_rank)                                       <span class="co"># 18, 11, 7</span></span>
+<span id="cb5-3"><a href aria-label="3"></a><span class="fu">friedman.test</span>(sec <span class="sc">~</span> time_pt <span class="sc">|</span> id, <span class="at">data =</span> rm3)              <span class="co"># chi-squared = 10.33, p = .0057</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>少了 <code>| id</code>，R 不知道哪三列是同一個人。</li>
+<li>Part 2 把這五種設計接回全學期的分類樹，再用第 13 週的 NHANES 資料讀 R 輸出。</li>
+</ul>
+<div class="section-ref">
+<p>R 檔 <code>week15_r_examples.R</code> 第 5 段；R 4.6.1 執行結果。</p>
 </div>
 </section>
 <section id="w15-slido-part-1" class="slide level2 slido-entry">
