@@ -1,10 +1,10 @@
 {
   "meta": {
-    "updatedAt": "2026-12-07",
+    "updatedAt": "2026-12-14",
     "status": "checked",
     "reviewPolicy": "Candidates are discovered automatically from Brave Search and official-looking sources. Review each candidate before approving it into activities.json.",
-    "lastMessage": "2 new candidate(s) discovered.",
-    "updatedAtTime": "18:00",
+    "lastMessage": "5 new candidate(s) discovered.",
+    "updatedAtTime": "23:54",
     "timeZone": "Asia/Taipei",
     "timeZoneLabel": "台灣時間"
   },
@@ -1856,6 +1856,123 @@
           "12/10"
         ],
         "contentHash": "574982be405664be"
+      }
+    },
+    {
+      "id": "candidate-taoyuan-09ff3afbfb",
+      "city": "桃園",
+      "status": "candidate",
+      "title": "【暑期活動】書中黃金創客屋-閱讀轉動AI未來力 - 桃園市立圖書館",
+      "url": "https://www.typl.gov.tw/zh-tw/activity/Content/9572",
+      "sourceTitle": "Typl",
+      "description": "2026 7/6 (週一) 加入行事曆 活動地點： 桃園市立圖書館 總館6樓多功能教室 及 桃園市立經國國中 【 暑期活動】書中黃金創客屋-閱讀轉動AI未來力 活動時間",
+      "dateSnippets": [
+        "7/6"
+      ],
+      "reason": "Brave Search result matched official domain and summer/kids activity keywords.",
+      "discoveredAt": "2026-12-14",
+      "pageCheck": {
+        "ok": false,
+        "status": 404,
+        "dateSnippets": [],
+        "contentHash": "80f08253d4bb6ca1"
+      }
+    },
+    {
+      "id": "candidate-taoyuan-d9595311d1",
+      "city": "桃園",
+      "status": "candidate",
+      "title": "【2026亮點漫讀】《聲波漫讀夏令營》系列活動 - 桃園市立圖書館",
+      "url": "https://www.typl.gov.tw/zh-tw/Activity/Content/9719",
+      "sourceTitle": "Typl",
+      "description": "場次: 2; 主題: 兒童 聲音表達營; 日期: 8/10(一)-8/11(二) 10:00-17:30; 地點: 總館3樓親子小學堂; 報名連結: 請點我",
+      "dateSnippets": [
+        "8/10",
+        "8/11"
+      ],
+      "reason": "Brave Search result matched official domain and summer/kids activity keywords.",
+      "discoveredAt": "2026-12-14",
+      "pageCheck": {
+        "ok": false,
+        "status": 404,
+        "dateSnippets": [],
+        "contentHash": "80f08253d4bb6ca1"
+      }
+    },
+    {
+      "id": "candidate-taipei-e53def590f",
+      "city": "台北",
+      "status": "candidate",
+      "title": "臺北市立圖書館-各級學校推薦書單-寒暑假閱讀書單--國小",
+      "url": "https://tpml.gov.taipei/News_Content.aspx?n=139F7F7A2487563D&s=E9972734F6D586CA",
+      "sourceTitle": "Gov",
+      "description": "2026暑假推薦書單(國小) · 2026暑假推薦書單(國小) ods(16.31 KB) · 2026暑假推薦書單(國小) pdf(514.02 KB)",
+      "dateSnippets": [],
+      "reason": "Brave Search result matched official domain and summer/kids activity keywords.",
+      "discoveredAt": "2026-12-14",
+      "pageCheck": {
+        "ok": true,
+        "status": 200,
+        "dateSnippets": [],
+        "contentHash": "b707808b2b41c4ff"
+      }
+    },
+    {
+      "id": "candidate-taipei-7ddcf4ac7c",
+      "city": "台北",
+      "status": "candidate",
+      "title": "2026年寒假營隊–臺北教育大學進修推廣處推廣教育中心辦理2026冬令營 | 臺北市立中崙高級中學",
+      "url": "https://www.zlsh.tp.edu.tw/news/2026%E5%B9%B4%E5%AF%92%E5%81%87%E7%87%9F%E9%9A%8A-%E8%87%BA%E5%8C%97%E6%95%99%E8%82%B2%E5%A4%A7%E5%AD%B8%E9%80%B2%E4%BF%AE%E6%8E%A8%E5%BB%A3%E8%99%95%E6%8E%A8%E5%BB%A3%E6%95%99%E8%82%B2%E4%B8%AD",
+      "sourceTitle": "Tp",
+      "description": "三、本團隊精心規劃 各類主題的暑假兒童程式營隊 ，內容豐富多元，活潑有趣，包含：藝術手作、數位科技、活力體能、書香語文、邏輯開發、趣味主題、奇妙科學等課程，結合本校國小教育相關系所與專師資團隊，共同合作開發綜合、創新課程，給…",
+      "dateSnippets": [
+        "2026-12-14",
+        "2026-12-11",
+        "2026-12-09",
+        "2026-12-08",
+        "5月15日"
+      ],
+      "reason": "Brave Search result matched official domain and summer/kids activity keywords.",
+      "discoveredAt": "2026-12-14",
+      "pageCheck": {
+        "ok": true,
+        "status": 200,
+        "dateSnippets": [
+          "2026-12-14",
+          "2026-12-11",
+          "2026-12-09",
+          "2026-12-08",
+          "5月15日"
+        ],
+        "contentHash": "a253169b5d7fcccb"
+      }
+    },
+    {
+      "id": "candidate-new-taipei-1058708980",
+      "city": "新北",
+      "status": "candidate",
+      "title": "市政新聞-夏日漫遊新北商圈 精彩活動不停歇 鶯歌陶神文化季、林口葫蘆口福祭接力登場 邀你感受在地魅力-新北市政府",
+      "url": "https://www.ntpc.gov.tw/ch/home.jsp?dataserno=8733abe86d04456a7c56fbd4c36df093&id=e8ca970cde5c00e1",
+      "sourceTitle": "Ntpc",
+      "description": "「2026林口葫蘆口福祭」盛大登場， 親子市集、DIY體驗與童玩闖關由喜 ，打造暑假最具話題性的親子活動!",
+      "dateSnippets": [
+        "2026-07-22",
+        "8月1日",
+        "8月31日",
+        "8月15日"
+      ],
+      "reason": "Brave Search result matched official domain and summer/kids activity keywords.",
+      "discoveredAt": "2026-12-14",
+      "pageCheck": {
+        "ok": true,
+        "status": 200,
+        "dateSnippets": [
+          "2026-07-22",
+          "8月1日",
+          "8月31日",
+          "8月15日"
+        ],
+        "contentHash": "cddb8f107d0d3db6"
       }
     }
   ]
