@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Week 15：無母數方法與期末前複習。符號檢定、Wilcoxon 檢定、Kruskal–Wallis、Friedman，以及用 R 讀輸出、選方法。">
+  <title>第十五週｜生物統計學與 R</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="icon" href="../assets/favicon.svg">
+</head>
+<body><main>
+  <p class="crumb"><a href="../">課程目錄</a>／第十五週</p>
+  <header>
+    <p class="eyebrow">HT3001B · FALL 2026</p>
+    <h1>第十五週｜2026 年 12 月 17 日</h1>
+    <p class="intro">期末考前最後一次正式上課。上半場用微量吸管加樣的完成時間，把數值換成名次，比較預期和實際的名次和；下半場先用 R 重算上半場的五種設計，再把整學期的方法放回同一張路線圖，用 NHANES 血壓資料一站一站讀 R 輸出。</p>
+  </header>
+  <section aria-labelledby="slides">
+    <h2 id="slides">本週投影片</h2>
+    <div class="decks">
+      <article>
+        <h3>Part 1｜無母數方法：比較預期和實際的名次和</h3>
+        <p>從一組和基準值比、同一批人前後比、兩組、三組以上到重複量測，依序做符號檢定、Wilcoxon 符號等級與等級和檢定、Kruskal–Wallis 與 Friedman；附一段 20 秒動畫，說明換成名次後分配為什麼被固定。</p>
+        <p class="meta">34 張（含封面）</p>
+        <a class="open" href="week15_part1_nonparametric_slides.html">開啟無母數方法投影片 →</a>
+      </article>
+      <article>
+        <h3>Part 2｜期末前複習：選方法、讀 R 輸出</h3>
+        <p>先用 R 重算上半場五種設計，對照手算的數字；再依資料長相與研究問題選方法，讀 t 檢定、ANOVA、比例檢定、卡方、相關與迴歸的 R 輸出，最後說明期末考範圍。</p>
+        <p class="meta">31 張（含封面）</p>
+        <a class="open" href="week15_part2_method_review_slides.html">開啟期末前複習投影片 →</a>
+      </article>
+    </div>
+    <p>每個 Part 的最後一頁是 Slido 入口與 QR code，各三題。也可以直接<a href="https://app.sli.do/event/kWrNNPTCaSBuoUNmSY4cfG">開啟 Slido 作答頁</a>，或到 slido.com 輸入活動代碼 <strong>5894224</strong>；題目在課堂開放後才會出現。</p>
+  </section>
+  <section aria-labelledby="rlab">
+    <h2 id="rlab">R 實作檔案</h2>
+    <p><a href="week15_r_lab.zip" download>下載 R 實作檔案（ZIP：QMD＋兩個 CSV）</a>。解壓縮後三個檔案放在同一個資料夾，在 RStudio 打開 <code>week15_r_examples.qmd</code>，選 Session → Set Working Directory → To Source File Location，再由上往下逐段執行。需要 <code>dplyr</code> 與 <code>tidyr</code> 套件。</p>
+  </section>
+  <footer>
+    <p>教材整理：張智宏（Erik Chang） · <a href="../">課程目錄</a></p>
+    <p>主要教材：IMS 2e 與 Rosner 8e。各頁列出來源，教學調整資料與自製延伸圖另行標示。NHANES 資料來自美國 CDC 國家健康與營養調查。</p>
+  </footer>
+</main></body>
+</html>
