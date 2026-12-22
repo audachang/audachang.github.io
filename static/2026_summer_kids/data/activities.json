@@ -1,16 +1,16 @@
 {
   "meta": {
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "audience": "11 歲 / 國小五年級",
     "sourcePolicy": "活動資料以市府、圖書館、售票平台等官方頁面為優先來源。自動更新腳本會檢查來源可讀性、記錄疑似日期線索，並重新產生 Markdown 文件；語意判斷仍以人工確認為準。",
-    "updatedAtTime": "14:41",
+    "updatedAtTime": "15:13",
     "timeZone": "Asia/Taipei",
     "timeZoneLabel": "台灣時間"
   },
   "activities": [
     {
       "id": "taoyuan-01",
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "city": "桃園",
       "status": "ready",
       "title": "蘆竹區婦幼館暑期育樂營",
@@ -33,7 +33,7 @@
           "ok": true,
           "status": 200,
           "title": "2026年桃園市蘆竹區婦幼館暑期育樂營暨兒童權利公約宣導活動自115年5月15日星期五8時開放報名",
-          "contentHash": "f92d520861966042",
+          "contentHash": "327661c075c6d9e1",
           "dateSnippets": [
             "5月15日",
             "7月1日",
@@ -41,14 +41,14 @@
             "5月29日",
             "2022年6月15日"
           ],
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "error": null
         }
       ]
     },
     {
       "id": "taoyuan-02",
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "city": "桃園",
       "status": "ready",
       "title": "桃園市立圖書館「童演童語」大型兒童劇",
@@ -73,14 +73,14 @@
           "title": "此頁不存在 - 桃園市立圖書館",
           "contentHash": "80f08253d4bb6ca1",
           "dateSnippets": [],
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "error": null
         }
       ]
     },
     {
       "id": "taoyuan-03",
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "city": "桃園",
       "status": "ready",
       "title": "桃園市立圖書館「童演童語」小型兒童劇",
@@ -105,14 +105,14 @@
           "title": "此頁不存在 - 桃園市立圖書館",
           "contentHash": "80f08253d4bb6ca1",
           "dateSnippets": [],
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "error": null
         }
       ]
     },
     {
       "id": "taoyuan-04",
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "city": "桃園",
       "status": "pending",
       "title": "2026 桃園兒童藝術節",
@@ -139,9 +139,9 @@
           "ok": true,
           "status": 200,
           "title": "桃園兒童藝術節",
-          "contentHash": "6b2762caade833e3",
+          "contentHash": "85dcb403046342fa",
           "dateSnippets": [],
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "error": null
         },
         {
@@ -150,9 +150,8 @@
           "ok": true,
           "status": 200,
           "title": "桃園市政府",
-          "contentHash": "1df5b332dfb98ac6",
+          "contentHash": "796f8ce9eefb3d54",
           "dateSnippets": [
-            "1月1日",
             "15/12",
             "15/10",
             "15/03",
@@ -163,16 +162,17 @@
             "15/04",
             "15/09",
             "15/08",
-            "15/07"
+            "15/07",
+            "15/11"
           ],
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "error": null
         }
       ]
     },
     {
       "id": "taipei-01",
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "city": "台北",
       "status": "ready",
       "title": "2026 臺北兒童藝術節",
@@ -203,13 +203,12 @@
           "ok": true,
           "status": 200,
           "title": "2026臺北兒童藝術節 | 臺北旅遊網",
-          "contentHash": "8c72c2e8834dc225",
+          "contentHash": "c818b4e164705286",
           "dateSnippets": [
             "2026-06-30",
-            "2026-08-06",
-            "10月18日"
+            "2026-08-06"
           ],
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "error": null
         },
         {
@@ -220,7 +219,7 @@
           "title": "",
           "contentHash": "a756c1adf153052b",
           "dateSnippets": [],
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "error": null
         },
         {
@@ -229,7 +228,7 @@
           "ok": true,
           "status": 200,
           "title": "2026臺北兒童藝術節：《幾米男孩的100次勇敢》 ● 臺北表演藝術中心",
-          "contentHash": "c69cb4e52b87b95f",
+          "contentHash": "25ff4d5801cb862a",
           "dateSnippets": [
             "2026-07-17",
             "2026-07-18",
@@ -238,14 +237,14 @@
             "2026-07-25",
             "2026-07-26"
           ],
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "error": null
         }
       ]
     },
     {
       "id": "taipei-02",
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "city": "台北",
       "status": "pending",
       "title": "臺北市國民小學暑期體驗學習營",
@@ -274,7 +273,7 @@
           "title": "",
           "contentHash": null,
           "dateSnippets": [],
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "error": "fetch failed"
         },
         {
@@ -283,7 +282,7 @@
           "ok": true,
           "status": 200,
           "title": "臺北市政府教育局-國小-臺北市115年度國民小學學生暑期體驗學習營「城市探險 夢想無垠」將於115/5/12開始報名，歡迎踴躍報名參加!",
-          "contentHash": "0ebe3fede6a1be34",
+          "contentHash": "c7c4fe124d7011f0",
           "dateSnippets": [
             "15/5",
             "5月12日",
@@ -293,14 +292,14 @@
             "5月25日",
             "6月4日"
           ],
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "error": null
         }
       ]
     },
     {
       "id": "taipei-03",
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "city": "台北",
       "status": "pending",
       "title": "臺北市立圖書館暑期閱讀活動",
@@ -323,16 +322,16 @@
           "ok": true,
           "status": 200,
           "title": "臺北市立圖書館閱讀網-暑期閱讀活動",
-          "contentHash": "68fdc764acbd4cc1",
+          "contentHash": "ecd7d40024f08c06",
           "dateSnippets": [],
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "error": null
         }
       ]
     },
     {
       "id": "new-taipei-01",
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "city": "新北",
       "status": "ready",
       "title": "萬里分館 夏日海洋偵探營~解謎冒險與守護地球",
@@ -359,10 +358,11 @@
           "ok": true,
           "status": 200,
           "title": "新北市圖-活動報名",
-          "contentHash": "2be9c1a911537736",
+          "contentHash": "77fa439c210ac532",
           "dateSnippets": [
             "9月14日",
             "8月8日",
+            "2027年02月20日",
             "2027年01月27日",
             "1/13",
             "2027年01月13日",
@@ -371,28 +371,40 @@
             "2027年01月09日",
             "2027年02月27日",
             "2027年01月23日",
-            "2027年01月30日",
-            "2027年01月26日"
+            "2027年01月30日"
           ],
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "error": null
         },
         {
           "label": "新北市圖活動資訊",
           "url": "https://www.library.ntpc.gov.tw/singlehtml/ActvInfo?cntId=86ca7e7956f345cc82b09e85692d204b",
-          "ok": false,
-          "status": null,
-          "title": "",
-          "contentHash": null,
-          "dateSnippets": [],
-          "checkedAt": "2026-12-21",
-          "error": "fetch failed"
+          "ok": true,
+          "status": 200,
+          "title": "新北市立圖書館",
+          "contentHash": "16727ea7bc94cc44",
+          "dateSnippets": [
+            "9月14日",
+            "8月8日",
+            "10月1日",
+            "12月24日",
+            "1月2日",
+            "12月28日",
+            "1月1日",
+            "5月1日",
+            "11月30日",
+            "1月3日",
+            "12/5",
+            "12/30"
+          ],
+          "checkedAt": "2026-12-22",
+          "error": null
         }
       ]
     },
     {
       "id": "new-taipei-02",
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "city": "新北",
       "status": "ready",
       "title": "金山分館 夏日魔法創客營~魔法與科學創作樂園",
@@ -419,10 +431,11 @@
           "ok": true,
           "status": 200,
           "title": "新北市圖-活動報名",
-          "contentHash": "2be9c1a911537736",
+          "contentHash": "77fa439c210ac532",
           "dateSnippets": [
             "9月14日",
             "8月8日",
+            "2027年02月20日",
             "2027年01月27日",
             "1/13",
             "2027年01月13日",
@@ -431,28 +444,40 @@
             "2027年01月09日",
             "2027年02月27日",
             "2027年01月23日",
-            "2027年01月30日",
-            "2027年01月26日"
+            "2027年01月30日"
           ],
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "error": null
         },
         {
           "label": "新北市圖活動資訊",
           "url": "https://www.library.ntpc.gov.tw/singlehtml/ActvInfo?cntId=86ca7e7956f345cc82b09e85692d204b",
-          "ok": false,
-          "status": null,
-          "title": "",
-          "contentHash": null,
-          "dateSnippets": [],
-          "checkedAt": "2026-12-21",
-          "error": "fetch failed"
+          "ok": true,
+          "status": 200,
+          "title": "新北市立圖書館",
+          "contentHash": "16727ea7bc94cc44",
+          "dateSnippets": [
+            "9月14日",
+            "8月8日",
+            "10月1日",
+            "12月24日",
+            "1月2日",
+            "12月28日",
+            "1月1日",
+            "5月1日",
+            "11月30日",
+            "1月3日",
+            "12/5",
+            "12/30"
+          ],
+          "checkedAt": "2026-12-22",
+          "error": null
         }
       ]
     },
     {
       "id": "new-taipei-03",
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "city": "新北",
       "status": "pending",
       "title": "新北市兒童藝術節",
@@ -483,11 +508,11 @@
           "ok": true,
           "status": 200,
           "title": "消除各地一切形式的貧窮 | 新北市文化局",
-          "contentHash": "b422eab24e0b1bbc",
+          "contentHash": "bfb44e9ebe5cab12",
           "dateSnippets": [
-            "2026-12-18"
+            "2026-12-22"
           ],
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "error": null
         },
         {
@@ -496,13 +521,11 @@
           "ok": true,
           "status": 200,
           "title": "首頁 | 新北市文化局",
-          "contentHash": "0effee3eb6a7ac30",
+          "contentHash": "47b9b0068946f737",
           "dateSnippets": [
-            "12月5日",
-            "12月20日",
-            "2026-12-18"
+            "2026-12-22"
           ],
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "error": null
         },
         {
@@ -511,7 +534,7 @@
           "ok": true,
           "status": 200,
           "title": "公告 | 新北市文化局",
-          "contentHash": "a2eaaaa4a6c41fe0",
+          "contentHash": "164cf7f25bab1ca7",
           "dateSnippets": [
             "2026-05-15",
             "2026-03-02",
@@ -519,9 +542,9 @@
             "2026-08-24",
             "2026-12-17",
             "2026-12-16",
-            "2026-12-18"
+            "2026-12-22"
           ],
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-22",
           "error": null
         }
       ]
