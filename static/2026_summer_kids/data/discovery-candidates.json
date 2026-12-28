@@ -1,10 +1,10 @@
 {
   "meta": {
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-28",
     "status": "checked",
     "reviewPolicy": "Candidates are discovered automatically from Brave Search and official-looking sources. Review each candidate before approving it into activities.json.",
-    "lastMessage": "0 new candidate(s) discovered.",
-    "updatedAtTime": "15:27",
+    "lastMessage": "2 new candidate(s) discovered.",
+    "updatedAtTime": "16:23",
     "timeZone": "Asia/Taipei",
     "timeZoneLabel": "台灣時間"
   },
@@ -1973,6 +1973,76 @@
           "8月15日"
         ],
         "contentHash": "cddb8f107d0d3db6"
+      }
+    },
+    {
+      "id": "candidate-taoyuan-81c728b4d8",
+      "city": "桃園",
+      "status": "candidate",
+      "title": "國立臺北教育大學進修推廣處推廣教育中心辦理「2026冬令營」營隊簡章",
+      "url": "https://www.daxi.tycg.gov.tw/News_Content.aspx?n=7532&s=1591387",
+      "sourceTitle": "Tycg",
+      "description": "本團隊精心規劃各類主題的暑假兒童程式營隊，內容豐富多元，活潑有趣，包含：藝術手作、數位科技、活力體能、書香語文、邏輯開發、趣味主題、奇妙科學等課程，結合本校國小教育相關系所 與專業師資團隊，共同合作開發綜合、創新課程，給孩…",
+      "dateSnippets": [],
+      "reason": "Brave Search result matched official domain and summer/kids activity keywords.",
+      "discoveredAt": "2026-12-28",
+      "pageCheck": {
+        "ok": false,
+        "status": 404,
+        "dateSnippets": [],
+        "contentHash": "04ed5fc5a3b9626f"
+      }
+    },
+    {
+      "id": "candidate-taipei-69ed23b8b5",
+      "city": "台北",
+      "status": "candidate",
+      "title": "國立臺北教育大學進修推廣處推廣教育中心辦理2026冬令營 | 臺北市立中正國民中學",
+      "url": "https://www.ccjhs.tp.edu.tw/news/%E5%9C%8B%E7%AB%8B%E8%87%BA%E5%8C%97%E6%95%99%E8%82%B2%E5%A4%A7%E5%AD%B8%E9%80%B2%E4%BF%AE%E6%8E%A8%E5%BB%A3%E8%99%95%E6%8E%A8%E5%BB%A3%E6%95%99%E8%82%B2%E4%B8%AD%E5%BF%83%E8%BE%A6%E7%90%862026",
+      "sourceTitle": "Tp",
+      "description": "三、本團隊精心 規劃各類主題的暑假兒童程式營隊 ，內容豐富 多元，活潑有趣，包含：藝術手作、數位科技、活力體 能、書香語文、邏輯開發、趣味主題、奇妙科學等課程， 結合本校國小教育相關系所與專業師資團隊，共同合作開…",
+      "dateSnippets": [
+        "2026-10-21",
+        "2026-09-29",
+        "2026-09-21",
+        "2026-09-17",
+        "2026-09-14",
+        "2026-09-10",
+        "2026-09-07",
+        "2026-09-01",
+        "9/11",
+        "9/18",
+        "2026-08-26",
+        "9/8",
+        "2025 年 10 月 29 日",
+        "2026年01月26日",
+        "02月06日",
+        "2025年12月7日"
+      ],
+      "reason": "Brave Search result matched official domain and summer/kids activity keywords.",
+      "discoveredAt": "2026-12-28",
+      "pageCheck": {
+        "ok": true,
+        "status": 200,
+        "dateSnippets": [
+          "2026-10-21",
+          "2026-09-29",
+          "2026-09-21",
+          "2026-09-17",
+          "2026-09-14",
+          "2026-09-10",
+          "2026-09-07",
+          "2026-09-01",
+          "9/11",
+          "9/18",
+          "2026-08-26",
+          "9/8",
+          "2025 年 10 月 29 日",
+          "2026年01月26日",
+          "02月06日",
+          "2025年12月7日"
+        ],
+        "contentHash": "0d7c9c369e27e56e"
       }
     }
   ]
